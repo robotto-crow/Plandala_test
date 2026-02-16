@@ -1,0 +1,1084 @@
+{
+  "appName": "Plandala",
+  "dataVersion": 2,
+  "headerTitle": "Product Launch",
+  "headerSubtitle": "Cross-Functional Launch Workflow",
+  "roleCategoryLabel": "Department",
+  "processTypeCategoryLabel": "Step Type",
+  "settings": {
+    "nodeWidth": 130,
+    "nodeHeight": 40,
+    "linkOpacity": 0.4,
+    "linkWidth": 2,
+    "linkColor": "#6b7280",
+    "arrowSize": 13,
+    "isLightMode": false,
+    "defaultZoomLevel": 0.602073369848556,
+    "defaultPanX": 67.4111924922704,
+    "defaultPanY": 95.9441462753106
+  },
+  "roleColors": {
+    "Leadership": "#8b5cf6",
+    "Design": "#3b82f6",
+    "Engineering": "#18c00c",
+    "Marketing": "#f0a505",
+    "Legal & QA": "#e74c3c"
+  },
+  "processTypes": {
+    "action": {
+      "label": "Task",
+      "shape": "rect",
+      "dashed": false
+    },
+    "decision": {
+      "label": "Decision Gate",
+      "shape": "diamond",
+      "dashed": false
+    },
+    "milestone": {
+      "label": "Milestone",
+      "shape": "circle",
+      "dashed": false
+    },
+    "compliance": {
+      "label": "Compliance",
+      "shape": "hexagon",
+      "dashed": false
+    },
+    "optional": {
+      "label": "Optional",
+      "shape": "rect",
+      "dashed": true
+    }
+  },
+  "nodes": [
+    {
+      "id": 1,
+      "name": "START",
+      "role": "Leadership",
+      "processType": "milestone",
+      "x": 0,
+      "y": 220,
+      "desc": "Product launch initiative begins",
+      "resources": [],
+      "width": 80,
+      "height": 80
+    },
+    {
+      "id": 2,
+      "name": "Market Research",
+      "role": "Marketing",
+      "processType": "action",
+      "x": 180,
+      "y": 330,
+      "desc": "Analyze market opportunity, competitor landscape, and target audience",
+      "resources": [
+        {
+          "text": "HBS: How to Conduct Market Research for a Startup",
+          "url": "https://online.hbs.edu/blog/post/how-to-do-market-research-for-a-startup"
+        },
+        {
+          "text": "Kadence: Market Research Report for Product Launch",
+          "url": "https://kadence.com/en-us/knowledge/how-to-write-a-market-research-report-for-a-new-product-launch/"
+        }
+      ],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 3,
+      "name": "Concept Brief",
+      "role": "Leadership",
+      "processType": "action",
+      "x": 184.94114685058594,
+      "y": 36.23504590988159,
+      "desc": "Define product vision, goals, and success metrics",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 4,
+      "name": "Tech Feasibility",
+      "role": "Engineering",
+      "processType": "action",
+      "x": 180,
+      "y": 220,
+      "desc": "Assess technical requirements, constraints, and estimated effort",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 5,
+      "name": "Legal Scan",
+      "role": "Legal & QA",
+      "processType": "compliance",
+      "x": 180,
+      "y": 440,
+      "desc": "Initial regulatory and compliance screening",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 6,
+      "name": "Go / No-Go?",
+      "role": "Leadership",
+      "processType": "decision",
+      "x": 380,
+      "y": 110,
+      "desc": "Executive decision gate: proceed to planning or archive",
+      "resources": [],
+      "width": 140,
+      "height": 60
+    },
+    {
+      "id": 7,
+      "name": "YES",
+      "role": "Leadership",
+      "processType": "decision",
+      "x": 554.5863037109375,
+      "y": 232.93128967285156,
+      "desc": "",
+      "resources": [],
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": 8,
+      "name": "NO",
+      "role": "Leadership",
+      "processType": "decision",
+      "x": 457.8557434082031,
+      "y": 213.7286033630371,
+      "desc": "",
+      "resources": [],
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": 9,
+      "name": "Archive",
+      "role": "Leadership",
+      "processType": "optional",
+      "x": 455.4847717285156,
+      "y": 291.6492347717285,
+      "desc": "Project shelved for future reconsideration",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 10,
+      "name": "Product Roadmap",
+      "role": "Leadership",
+      "processType": "action",
+      "x": 770.5316162109375,
+      "y": 136.6377658843994,
+      "desc": "Define milestones, timeline, resource allocation, and deliverables",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 11,
+      "name": "UX Research",
+      "role": "Design",
+      "processType": "action",
+      "x": 674.5863037109375,
+      "y": 232.93128967285156,
+      "desc": "User interviews, personas, journey mapping, and pain point analysis",
+      "resources": [
+        {
+          "text": "User Interviews: UX Research Methods Guide",
+          "url": "https://www.userinterviews.com/ux-research-field-guide-module/user-research-methods"
+        },
+        {
+          "text": "User Interviews: Building Personas",
+          "url": "https://www.userinterviews.com/ux-research-field-guide-chapter/personas"
+        }
+      ],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 12,
+      "name": "System Design",
+      "role": "Engineering",
+      "processType": "action",
+      "x": 674.5863037109375,
+      "y": 342.93128967285156,
+      "desc": "Architecture decisions, tech stack selection, API contracts",
+      "resources": [
+        {
+          "text": "10 Essential Software Architecture Best Practices",
+          "url": "https://www.42coffeecups.com/blog/software-architecture-best-practices"
+        },
+        {
+          "text": "The Art of System Design: Practical Guide",
+          "url": "https://www.reddit.com/r/softwarearchitecture/comments/10a0ugk/the_art_of_system_design_practical_guide_and/"
+        }
+      ],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 13,
+      "name": "GTM Strategy",
+      "role": "Marketing",
+      "processType": "action",
+      "x": 655.9575805664062,
+      "y": 48.829654693603516,
+      "desc": "Go-to-market plan: positioning, channels, pricing strategy",
+      "resources": [
+        {
+          "text": "Paddle: How to Build a Go-To-Market Strategy",
+          "url": "https://www.paddle.com/resources/go-to-market-strategy"
+        },
+        {
+          "text": "Erwan Derlyn: Simple GTM Strategy Template",
+          "url": "https://www.erwanderlyn.com/p/gtm-strategy-template"
+        }
+      ],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 14,
+      "name": "Compliance Plan",
+      "role": "Legal & QA",
+      "processType": "compliance",
+      "x": 674.5863037109375,
+      "y": 452.0624237060547,
+      "desc": "Regulatory requirements, data privacy, terms of service drafting",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 15,
+      "name": "Wireframes",
+      "role": "Design",
+      "processType": "action",
+      "x": 874.5863037109375,
+      "y": 232.93128967285156,
+      "desc": "Low-fidelity wireframes and interaction flows",
+      "resources": [
+        {
+          "text": "Visily: Mastering Wireframe Design",
+          "url": "https://www.visily.ai/blog/mastering-wireframe-design/"
+        },
+        {
+          "text": "YouTube: How to Wireframe Like a Pro",
+          "url": "https://www.youtube.com/watch?v=WDCtcRpAqi4"
+        }
+      ],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 16,
+      "name": "Backend Dev",
+      "role": "Engineering",
+      "processType": "action",
+      "x": 874.5863037109375,
+      "y": 342.93128967285156,
+      "desc": "Core API, database, authentication, and business logic",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 17,
+      "name": "Content Plan",
+      "role": "Marketing",
+      "processType": "action",
+      "x": 873.1533203125,
+      "y": 47.39666748046875,
+      "desc": "Blog posts, social media assets, email sequences, landing pages",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 18,
+      "name": "UI Design",
+      "role": "Design",
+      "processType": "action",
+      "x": 1074.5863037109375,
+      "y": 232.93128967285156,
+      "desc": "High-fidelity mockups, design system, component library",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 19,
+      "name": "Frontend Dev",
+      "role": "Engineering",
+      "processType": "action",
+      "x": 1074.5863037109375,
+      "y": 342.93128967285156,
+      "desc": "UI implementation, state management, responsive design",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 20,
+      "name": "Ad Campaigns",
+      "role": "Marketing",
+      "processType": "action",
+      "x": 1067.42138671875,
+      "y": 48.82965850830078,
+      "desc": "Paid media strategy, creative assets, targeting setup",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 21,
+      "name": "QA Framework",
+      "role": "Legal & QA",
+      "processType": "action",
+      "x": 1074.5863037109375,
+      "y": 454.23631286621094,
+      "desc": "Test plans, automation framework, acceptance criteria",
+      "resources": [
+        {
+          "text": "Ranorex: 13 Best QA Practices in Software Testing",
+          "url": "https://www.ranorex.com/blog/best-qa-practices-software-testing/"
+        },
+        {
+          "text": "3Pillar: 6 Best Practices for Software Testing & QA",
+          "url": "https://www.3pillarglobal.com/insights/blog/6-best-practices-for-software-testing-and-quality-assurance/"
+        }
+      ],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 22,
+      "name": "Design Review?",
+      "role": "Leadership",
+      "processType": "decision",
+      "x": 1274.5863037109375,
+      "y": 122.93128967285156,
+      "desc": "Stakeholder review of design and development progress",
+      "resources": [],
+      "width": 140,
+      "height": 60
+    },
+    {
+      "id": 23,
+      "name": "YES",
+      "role": "Leadership",
+      "processType": "decision",
+      "x": 1360.8516845703125,
+      "y": 248.27606105804443,
+      "desc": "",
+      "resources": [],
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": 24,
+      "name": "NO",
+      "role": "Leadership",
+      "processType": "decision",
+      "x": 1123.4774169921875,
+      "y": 172.8751983642578,
+      "desc": "",
+      "resources": [],
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": 25,
+      "name": "Integration Test",
+      "role": "Engineering",
+      "processType": "action",
+      "x": 1474.5863037109375,
+      "y": 342.93128967285156,
+      "desc": "End-to-end testing, performance benchmarks, load testing",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 26,
+      "name": "QA Testing",
+      "role": "Legal & QA",
+      "processType": "action",
+      "x": 1478.93408203125,
+      "y": 454.23631286621094,
+      "desc": "Regression testing, security audit, accessibility review",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 27,
+      "name": "Press Kit",
+      "role": "Marketing",
+      "processType": "action",
+      "x": 1480.3182373046875,
+      "y": 50.26264190673828,
+      "desc": "Media assets, press release, influencer outreach",
+      "resources": [
+        {
+          "text": "Presspage: What is a Press Kit & What Should Be in Yours",
+          "url": "https://presspage.com/blog/what-is-a-press-kit-and-what-should-be-in-yours-examples"
+        },
+        {
+          "text": "RangeMe: Creating a Killer Press Kit for Your Brand",
+          "url": "https://www.rangeme.com/blog/creating-a-killer-press-kit-for-your-brand/"
+        }
+      ],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 28,
+      "name": "Beta Release",
+      "role": "Engineering",
+      "processType": "milestone",
+      "x": 1488.3050537109375,
+      "y": 184.15365600585938,
+      "desc": "Limited release to beta testers for validation",
+      "resources": [],
+      "width": 60,
+      "height": 60
+    },
+    {
+      "id": 29,
+      "name": "User Feedback",
+      "role": "Design",
+      "processType": "action",
+      "x": 1663.9161376953125,
+      "y": 193.2994613647461,
+      "desc": "Collect and analyze beta user feedback, prioritize fixes",
+      "resources": [
+        {
+          "text": "BetaTesting: How to Collect User Feedback",
+          "url": "https://blog.betatesting.com/2025/06/27/how-to-collect-user-feedback-what-to-do-with-it/"
+        },
+        {
+          "text": "Fibery: Beta Testing Survey Templates & Analysis",
+          "url": "https://fibery.com/blog/product-management/building-beta-feedback-survey-templates/"
+        }
+      ],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 30,
+      "name": "Bug Fixes",
+      "role": "Engineering",
+      "processType": "action",
+      "x": 1674.5863037109375,
+      "y": 342.93128967285156,
+      "desc": "Critical bug fixes and performance optimizations",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 31,
+      "name": "Final Legal",
+      "role": "Legal & QA",
+      "processType": "compliance",
+      "x": 1707.1947021484375,
+      "y": 449.8885040283203,
+      "desc": "Final compliance sign-off, privacy policy, ToS finalization",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 32,
+      "name": "Launch Ready?",
+      "role": "Leadership",
+      "processType": "decision",
+      "x": 1874.5863037109375,
+      "y": 122.93128967285156,
+      "desc": "Final go/no-go: all departments sign off for launch",
+      "resources": [],
+      "width": 140,
+      "height": 60
+    },
+    {
+      "id": 33,
+      "name": "YES",
+      "role": "Leadership",
+      "processType": "decision",
+      "x": 1957.11279296875,
+      "y": 269.8862476348877,
+      "desc": "",
+      "resources": [],
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": 34,
+      "name": "NO",
+      "role": "Leadership",
+      "processType": "decision",
+      "x": 1822.7601318359375,
+      "y": 278.6603240966797,
+      "desc": "",
+      "resources": [],
+      "width": 30,
+      "height": 30
+    },
+    {
+      "id": 35,
+      "name": "🚀 LAUNCH",
+      "role": "Leadership",
+      "processType": "milestone",
+      "x": 2126.8214111328125,
+      "y": 233.41067504882812,
+      "desc": "Product goes live! All systems go.",
+      "resources": [],
+      "width": 100,
+      "height": 100
+    },
+    {
+      "id": 36,
+      "name": "Monitor KPIs",
+      "role": "Leadership",
+      "processType": "action",
+      "x": 2326.8214111328125,
+      "y": 13.410675048828125,
+      "desc": "Track adoption, revenue, NPS, and success metrics",
+      "resources": [
+        {
+          "text": "Crayon: 12 KPIs to Measure Product Launch Success",
+          "url": "https://www.crayon.co/blog/the-secret-to-product-launch-success-kpis"
+        },
+        {
+          "text": "Launch Team: Product Launch Milestones & Metrics",
+          "url": "https://www.launchteaminc.com/blog/milestones-metrics-for-product-launch-success"
+        }
+      ],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 37,
+      "name": "User Support",
+      "role": "Design",
+      "processType": "action",
+      "x": 2326.8214111328125,
+      "y": 123.41067504882812,
+      "desc": "Onboarding flows, help documentation, support escalation",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 38,
+      "name": "Hotfixes",
+      "role": "Engineering",
+      "processType": "action",
+      "x": 2326.8214111328125,
+      "y": 233.41067504882812,
+      "desc": "Rapid response to production issues",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 39,
+      "name": "Launch Campaign",
+      "role": "Marketing",
+      "processType": "action",
+      "x": 2326.8214111328125,
+      "y": 343.4106750488281,
+      "desc": "Announce across all channels, social blitz, email blast",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 40,
+      "name": "Post-Audit",
+      "role": "Legal & QA",
+      "processType": "compliance",
+      "x": 2326.8214111328125,
+      "y": 453.4106750488281,
+      "desc": "Post-launch compliance audit and monitoring",
+      "resources": [],
+      "width": null,
+      "height": null
+    },
+    {
+      "id": 41,
+      "name": "RETROSPECTIVE",
+      "role": "Leadership",
+      "processType": "milestone",
+      "x": 2526.8214111328125,
+      "y": 233.41067504882812,
+      "desc": "Team retrospective: lessons learned, process improvements, next iteration planning",
+      "resources": [
+        {
+          "text": "Easy Agile: Ultimate Guide to Retrospectives",
+          "url": "https://www.easyagile.com/blog/retrospectives"
+        },
+        {
+          "text": "Not Only Code: How to Run an Effective Retrospective",
+          "url": "https://www.notonlycode.org/effective-retrospective/"
+        }
+      ],
+      "width": 80,
+      "height": 80
+    }
+  ],
+  "links": [
+    {
+      "source": 1,
+      "target": 2,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 1,
+      "target": 3,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 1,
+      "target": 4,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 1,
+      "target": 5,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 2,
+      "target": 6,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 3,
+      "target": 6,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 4,
+      "target": 6,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 5,
+      "target": 6,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 6,
+      "target": 7,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 6,
+      "target": 8,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 8,
+      "target": 9,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 7,
+      "target": 10,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 7,
+      "target": 11,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 7,
+      "target": 12,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 7,
+      "target": 13,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 7,
+      "target": 14,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 11,
+      "target": 15,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 12,
+      "target": 16,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 13,
+      "target": 17,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 15,
+      "target": 18,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 16,
+      "target": 19,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 17,
+      "target": 20,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 14,
+      "target": 21,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 18,
+      "target": 22,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": "bottom"
+    },
+    {
+      "source": 19,
+      "target": 22,
+      "arrowMode": "forward",
+      "waypoints": [
+        {
+          "x": 1282.9074343479872,
+          "y": 165.50967932057728
+        }
+      ],
+      "sourceAnchor": null,
+      "targetAnchor": "bottom"
+    },
+    {
+      "source": 10,
+      "target": 22,
+      "arrowMode": "forward",
+      "waypoints": [
+        {
+          "x": 1193.6980337576315,
+          "y": 96.11790613772251
+        }
+      ],
+      "sourceAnchor": null,
+      "targetAnchor": "top"
+    },
+    {
+      "source": 22,
+      "target": 23,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 22,
+      "target": 24,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": "left",
+      "targetAnchor": "right"
+    },
+    {
+      "source": 24,
+      "target": 18,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": "top"
+    },
+    {
+      "source": 23,
+      "target": 25,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 23,
+      "target": 28,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 20,
+      "target": 27,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 21,
+      "target": 26,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 28,
+      "target": 29,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 25,
+      "target": 30,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 26,
+      "target": 31,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 29,
+      "target": 32,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 30,
+      "target": 32,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 31,
+      "target": 32,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 27,
+      "target": 32,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 32,
+      "target": 33,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 32,
+      "target": 34,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 34,
+      "target": 30,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 33,
+      "target": 35,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 35,
+      "target": 36,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 35,
+      "target": 37,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 35,
+      "target": 38,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 35,
+      "target": 39,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 35,
+      "target": 40,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 36,
+      "target": 41,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 37,
+      "target": 41,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 38,
+      "target": 41,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 39,
+      "target": 41,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    },
+    {
+      "source": 40,
+      "target": 41,
+      "arrowMode": "forward",
+      "waypoints": [],
+      "sourceAnchor": null,
+      "targetAnchor": null
+    }
+  ],
+  "navLinks": [],
+  "annotations": []
+}

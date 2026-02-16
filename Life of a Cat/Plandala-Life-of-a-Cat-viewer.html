@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en" style="--link-width: 3.5; --link-width-highlight: 4.5; --link-width-hover: 5.5;"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Plandala - Interactive Visualization</title>
@@ -232,17 +232,79 @@
             color: #fff;
         }
 
-        /* EDIT-ONLY-START */
-        #header button.edit-active {
-            background: #f97316;
-            border-color: #f97316;
-            color: #fff;
+        
+
+        #search-box {
+            position: fixed;
+            top: 54px;
+            right: 16px;
+            z-index: 101;
         }
-        /* EDIT-ONLY-END */
+
+        #search-input {
+            width: 168px;
+            padding: 5px 28px 5px 10px;
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 6px;
+            color: #e2e8f0;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+            backdrop-filter: blur(8px);
+            transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+
+        #search-input::placeholder {
+            color: rgba(148, 163, 184, 0.5);
+        }
+
+        #search-input:focus {
+            border-color: rgba(148, 163, 184, 0.4);
+        }
+
+        body.light-mode #search-input {
+            background: rgba(217, 201, 176, 0.9);
+            border: 1px solid rgba(30, 41, 59, 0.15);
+            color: #1e293b;
+        }
+
+        body.light-mode #search-input::placeholder {
+            color: rgba(30, 41, 59, 0.4);
+        }
+
+        body.light-mode #search-input:focus {
+            border-color: rgba(30, 41, 59, 0.3);
+        }
+
+        #search-clear {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: rgba(148, 163, 184, 0.6);
+            font-size: 16px;
+            line-height: 1;
+            display: none;
+            user-select: none;
+        }
+
+        #search-clear:hover {
+            color: #e2e8f0;
+        }
+
+        body.light-mode #search-clear {
+            color: rgba(30, 41, 59, 0.4);
+        }
+
+        body.light-mode #search-clear:hover {
+            color: #1e293b;
+        }
 
         #legend {
             position: fixed;
-            top: 54px;
+            top: 88px;
             right: 16px;
             background: rgba(30, 41, 59, 0.9);
             border: 1px solid rgba(148, 163, 184, 0.1);
@@ -251,7 +313,7 @@
             z-index: 100;
             backdrop-filter: blur(8px);
             min-width: 140px;
-            max-height: calc(100vh - 70px);
+            max-height: calc(100vh - 104px);
             overflow-y: auto;
             transition: background 0.3s ease, border-color 0.3s ease;
         }
@@ -658,7 +720,7 @@
 
         .link {
             fill: none;
-            stroke-width: 2;
+            stroke-width: var(--link-width, 2);
             transition: opacity 0.3s, stroke-width 0.3s;
             pointer-events: none;
         }
@@ -668,7 +730,7 @@
         }
 
         .link.highlighted {
-            stroke-width: 3;
+            stroke-width: var(--link-width-highlight, 3);
             opacity: 1;
         }
 
@@ -678,105 +740,25 @@
         }
 
         .link.clickable:hover {
-            stroke-width: 4;
+            stroke-width: var(--link-width-hover, 4);
             opacity: 0.8;
+        }
+
+        .annotation.selectable {
+            cursor: pointer;
+        }
+
+        .annotation.selectable:hover {
+            filter: brightness(1.3);
         }
 
         .link.selected-link {
             stroke: #f97316;
-            stroke-width: 3;
+            stroke-width: var(--link-width-highlight, 3);
             opacity: 1;
         }
 
-        /* EDIT-ONLY-START */
-        /* Link editor popover */
-        #link-editor {
-            position: fixed;
-            background: rgba(15, 23, 42, 0.98);
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            border-radius: 10px;
-            padding: 12px 14px;
-            z-index: 250;
-            display: none;
-            min-width: 200px;
-            backdrop-filter: blur(8px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-        }
-
-        body.light-mode #link-editor {
-            background: rgba(245, 230, 211, 0.98);
-            border: 1px solid rgba(30, 41, 59, 0.2);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
-        }
-
-        #link-editor .link-info {
-            font-size: 0.75rem;
-            color: #94a3b8;
-            margin-bottom: 8px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        body.light-mode #link-editor .link-info {
-            color: #64748b;
-        }
-
-        #link-editor .arrow-modes {
-            display: flex;
-            gap: 4px;
-            margin-bottom: 8px;
-        }
-
-        #link-editor .arrow-mode-btn {
-            flex: 1;
-            padding: 5px 2px;
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            border-radius: 5px;
-            background: rgba(51, 65, 85, 0.6);
-            color: #cbd5e1;
-            font-size: 0.7rem;
-            cursor: pointer;
-            text-align: center;
-            transition: all 0.15s;
-        }
-
-        body.light-mode #link-editor .arrow-mode-btn {
-            background: rgba(232, 228, 222, 0.8);
-            border-color: rgba(30, 41, 59, 0.2);
-            color: #475569;
-        }
-
-        #link-editor .arrow-mode-btn:hover {
-            background: rgba(71, 85, 105, 0.8);
-        }
-
-        body.light-mode #link-editor .arrow-mode-btn:hover {
-            background: rgba(212, 208, 200, 0.9);
-        }
-
-        #link-editor .arrow-mode-btn.active {
-            background: #3b82f6;
-            border-color: #3b82f6;
-            color: #fff;
-        }
-
-        #link-editor .delete-link-btn {
-            width: 100%;
-            padding: 5px;
-            border: 1px solid rgba(220, 38, 38, 0.4);
-            border-radius: 5px;
-            background: rgba(220, 38, 38, 0.15);
-            color: #f87171;
-            font-size: 0.7rem;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-
-        #link-editor .delete-link-btn:hover {
-            background: rgba(220, 38, 38, 0.35);
-        }
-        /* EDIT-ONLY-END */
+        
 
         .node.dimmed {
             opacity: 0.15;
@@ -861,378 +843,9 @@
             line-height: 1.3;
         }
 
-        /* EDIT-ONLY-START */
-        /* Settings panel styles */
-        #settings-panel {
-            position: fixed;
-            top: 44px;
-            right: -350px;
-            width: 330px;
-            height: calc(100vh - 44px);
-            background: rgba(30, 41, 59, 0.98);
-            border-left: 1px solid rgba(148, 163, 184, 0.1);
-            z-index: 101;
-            backdrop-filter: blur(8px);
-            transition: right 0.3s ease, background 0.3s ease, border-color 0.3s ease;
-            overflow-y: auto;
-            padding: 20px;
-        }
+        
 
-        body.light-mode #settings-panel {
-            background: rgba(217, 201, 176, 0.98);
-            border-left: 1px solid rgba(30, 41, 59, 0.15);
-        }
-
-        #settings-panel.open {
-            right: 0;
-        }
-
-        #settings-panel h2 {
-            color: #f1f5f9;
-            transition: color 0.3s ease;
-        }
-
-        body.light-mode #settings-panel h2 {
-            color: #1e293b;
-        }
-
-        .settings-section {
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-        }
-
-        body.light-mode .settings-section {
-            border-bottom: 1px solid rgba(30, 41, 59, 0.1);
-        }
-
-        .settings-section h4 {
-            font-size: 0.875rem;
-            color: #f1f5f9;
-            margin-bottom: 12px;
-        }
-
-        body.light-mode .settings-section h4 {
-            color: #1e293b;
-        }
-
-        .setting-item {
-            margin-bottom: 12px;
-        }
-
-        .setting-item label {
-            display: block;
-            font-size: 0.75rem;
-            color: #94a3b8;
-            margin-bottom: 4px;
-        }
-
-        body.light-mode .setting-item label {
-            color: #64748b;
-        }
-
-        .setting-item input, .setting-item select {
-            width: 100%;
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            border-radius: 6px;
-            padding: 8px 12px;
-            color: #e2e8f0;
-            font-size: 0.875rem;
-        }
-
-        body.light-mode .setting-item input, body.light-mode .setting-item select {
-            background: rgba(255, 255, 255, 0.7);
-            border: 1px solid rgba(30, 41, 59, 0.2);
-            color: #1e293b;
-        }
-
-        .setting-item input[type="color"] {
-            padding: 2px;
-            height: 32px;
-            cursor: pointer;
-            background: transparent;
-            border: 1px solid rgba(148, 163, 184, 0.3);
-        }
-
-        body.light-mode .setting-item input[type="color"] {
-            background: transparent;
-            border: 1px solid rgba(30, 41, 59, 0.2);
-        }
-
-        .setting-item input:focus, .setting-item select:focus {
-            outline: none;
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-        }
-
-        .color-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-top: 8px;
-        }
-
-        .color-option {
-            width: 32px;
-            height: 32px;
-            border-radius: 6px;
-            border: 2px solid transparent;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .color-option.selected {
-            border-color: #f1f5f9;
-            transform: scale(1.1);
-        }
-
-        .export-btn {
-            background: #10b981 !important;
-            border-color: #10b981 !important;
-            color: #fff !important;
-        }
-
-        .export-btn:hover {
-            background: #059669 !important;
-        }
-
-        .save-btn {
-            background: #8b5cf6 !important;
-            border-color: #8b5cf6 !important;
-            color: #fff !important;
-        }
-
-        .save-btn:hover {
-            background: #7c3aed !important;
-        }
-
-        /* Node edit modal */
-        #node-modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 300;
-        }
-
-        #node-modal.visible {
-            display: flex;
-        }
-
-        #node-modal .modal-content {
-            background: #1e293b;
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            border-radius: 12px;
-            padding: 24px;
-            width: 400px;
-            max-width: 90%;
-        }
-
-        body.light-mode #node-modal .modal-content {
-            background: #f5e6d3;
-            border: 1px solid rgba(30, 41, 59, 0.2);
-        }
-
-        #node-modal h3 {
-            color: #f1f5f9;
-            margin-bottom: 20px;
-            font-size: 1.125rem;
-        }
-
-        body.light-mode #node-modal h3 {
-            color: #1e293b;
-        }
-
-        #node-modal .form-group {
-            margin-bottom: 16px;
-        }
-
-        #node-modal label {
-            display: block;
-            color: #94a3b8;
-            font-size: 0.875rem;
-            margin-bottom: 6px;
-        }
-
-        body.light-mode #node-modal label {
-            color: #64748b;
-        }
-
-        #node-modal input,
-        #node-modal select,
-        #node-modal textarea {
-            width: 100%;
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            border-radius: 6px;
-            padding: 10px 12px;
-            color: #e2e8f0;
-            font-size: 0.875rem;
-        }
-
-        body.light-mode #node-modal input,
-        body.light-mode #node-modal select,
-        body.light-mode #node-modal textarea {
-            background: rgba(255, 255, 255, 0.7);
-            border: 1px solid rgba(30, 41, 59, 0.2);
-            color: #1e293b;
-        }
-
-        #node-modal textarea {
-            min-height: 80px;
-            resize: vertical;
-        }
-
-        #node-modal .modal-buttons {
-            display: flex;
-            gap: 12px;
-            margin-top: 24px;
-        }
-
-        #node-modal button {
-            flex: 1;
-            padding: 10px 16px;
-            border-radius: 6px;
-            border: none;
-            cursor: pointer;
-            font-size: 0.875rem;
-            transition: all 0.2s;
-        }
-
-        #node-modal .btn-primary {
-            background: #3b82f6;
-            color: white;
-        }
-
-        #node-modal .btn-primary:hover {
-            background: #2563eb;
-        }
-
-        #node-modal .btn-secondary {
-            background: #475569;
-            color: #e2e8f0;
-        }
-
-        #node-modal .btn-secondary:hover {
-            background: #64748b;
-        }
-
-        #node-modal .btn-danger {
-            background: #dc2626;
-            color: white;
-        }
-
-        #node-modal .btn-danger:hover {
-            background: #b91c1c;
-        }
-
-        /* Resource rows in modal */
-        .resource-row {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .resource-row input {
-            flex: 1;
-        }
-
-        .resource-row .resource-text {
-            flex: 1.2;
-        }
-
-        .resource-row .resource-url {
-            flex: 1;
-        }
-
-        .btn-remove-resource {
-            flex: 0 0 auto !important;
-            width: 32px !important;
-            min-width: 32px;
-            padding: 6px !important;
-            background: rgba(220, 38, 38, 0.3) !important;
-            color: #f87171 !important;
-            border: 1px solid rgba(220, 38, 38, 0.4) !important;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            line-height: 1;
-            text-align: center;
-        }
-
-        .btn-remove-resource:hover {
-            background: rgba(220, 38, 38, 0.6) !important;
-        }
-
-        .btn-add-resource {
-            width: 100% !important;
-            padding: 8px !important;
-            background: transparent !important;
-            color: #94a3b8 !important;
-            border: 1px dashed rgba(148, 163, 184, 0.3) !important;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            margin-top: 4px;
-        }
-
-        .btn-add-resource:hover {
-            background: rgba(148, 163, 184, 0.1) !important;
-            color: #e2e8f0 !important;
-        }
-
-        body.light-mode .btn-add-resource {
-            color: #64748b !important;
-            border-color: rgba(30, 41, 59, 0.2) !important;
-        }
-
-        body.light-mode .btn-add-resource:hover {
-            background: rgba(30, 41, 59, 0.05) !important;
-            color: #1e293b !important;
-        }
-        /* EDIT-ONLY-END */
-
-        /* EDIT-ONLY-START */
-        /* Edit mode indicator */
-        .edit-mode-indicator {
-            position: fixed;
-            top: 52px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #f97316;
-            color: white;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            z-index: 150;
-            display: none;
-        }
-
-        .edit-mode-indicator.visible {
-            display: block;
-        }
-
-        /* Editable header in edit mode */
-        #header h1[contenteditable="true"],
-        #header .subtitle[contenteditable="true"] {
-            border-bottom: 1px dashed rgba(249, 115, 22, 0.6);
-            outline: none;
-            cursor: text;
-            padding-bottom: 2px;
-        }
-        #header h1[contenteditable="true"]:focus,
-        #header .subtitle[contenteditable="true"]:focus {
-            border-bottom-color: #f97316;
-        }
-        /* EDIT-ONLY-END */
+        
 
         /* Nav links panel */
         #nav-links-panel {
@@ -1292,252 +905,9 @@
             border-color: rgba(30, 41, 59, 0.3);
         }
 
-        /* EDIT-ONLY-START */
-        #nav-links-panel .nav-link-delete {
-            background: rgba(220, 38, 38, 0.3);
-            border: none;
-            color: #f87171;
-            cursor: pointer;
-            font-size: 0.65rem;
-            padding: 1px 4px;
-            border-radius: 3px;
-            line-height: 1;
-            margin-left: auto;
-        }
+        
 
-        #nav-links-panel .nav-link-delete:hover {
-            background: rgba(220, 38, 38, 0.6);
-        }
-
-        #nav-links-panel .nav-link-add {
-            background: transparent;
-            border: 1px dashed rgba(148, 163, 184, 0.3);
-            color: #94a3b8;
-            padding: 4px 10px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.6rem;
-            text-align: center;
-        }
-
-        #nav-links-panel .nav-link-add:hover {
-            background: rgba(148, 163, 184, 0.1);
-            color: #e2e8f0;
-        }
-
-        body.light-mode #nav-links-panel .nav-link-add {
-            color: #64748b;
-            border-color: rgba(30, 41, 59, 0.2);
-        }
-
-        body.light-mode #nav-links-panel .nav-link-add:hover {
-            background: rgba(30, 41, 59, 0.05);
-            color: #1e293b;
-        }
-        /* EDIT-ONLY-END */
-
-        /* EDIT-ONLY-START */
-        /* Draw toolbar */
-        #draw-toolbar {
-            position: fixed;
-            top: 100px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(30, 41, 59, 0.95);
-            border: 1px solid rgba(148, 163, 184, 0.15);
-            border-radius: 8px;
-            padding: 6px 10px;
-            display: none;
-            gap: 6px;
-            align-items: center;
-            z-index: 150;
-            backdrop-filter: blur(8px);
-            font-size: 0.65rem;
-            color: #94a3b8;
-        }
-
-        body.light-mode #draw-toolbar {
-            background: rgba(217, 201, 176, 0.95);
-            border: 1px solid rgba(30, 41, 59, 0.15);
-            color: #64748b;
-        }
-
-        #draw-toolbar.visible {
-            display: flex;
-        }
-
-        #draw-toolbar .draw-tool {
-            background: #334155;
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            color: #e2e8f0;
-            padding: 3px 8px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.6rem;
-            transition: all 0.2s;
-        }
-
-        body.light-mode #draw-toolbar .draw-tool {
-            background: #e8e4de;
-            border: 1px solid rgba(30, 41, 59, 0.2);
-            color: #1e293b;
-        }
-
-        #draw-toolbar .draw-tool:hover {
-            background: #475569;
-        }
-
-        body.light-mode #draw-toolbar .draw-tool:hover {
-            background: #d4d0c8;
-        }
-
-        #draw-toolbar .draw-tool.active {
-            background: #3b82f6;
-            border-color: #3b82f6;
-            color: #fff;
-        }
-
-        #draw-toolbar label {
-            display: flex;
-            align-items: center;
-            gap: 3px;
-            font-size: 0.6rem;
-            cursor: pointer;
-        }
-
-        #draw-toolbar input[type="color"] {
-            width: 20px;
-            height: 20px;
-            border: 1px solid rgba(148, 163, 184, 0.3);
-            border-radius: 3px;
-            padding: 1px;
-            cursor: pointer;
-            background: transparent;
-        }
-
-        #draw-toolbar input[type="number"] {
-            width: 40px;
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            border-radius: 3px;
-            padding: 2px 4px;
-            color: #e2e8f0;
-            font-size: 0.6rem;
-        }
-
-        body.light-mode #draw-toolbar input[type="number"] {
-            background: rgba(255, 255, 255, 0.7);
-            border: 1px solid rgba(30, 41, 59, 0.2);
-            color: #1e293b;
-        }
-
-        /* Annotation selection */
-        .annotation-selected {
-            outline: 1px dashed #f97316;
-            outline-offset: 2px;
-        }
-
-        .annotation-handle {
-            fill: #f97316;
-            stroke: white;
-            stroke-width: 1;
-            cursor: nwse-resize;
-        }
-
-        /* Annotation context menu */
-        #annotation-context-menu {
-            position: fixed;
-            background: rgba(15, 23, 42, 0.98);
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            border-radius: 8px;
-            padding: 8px;
-            z-index: 260;
-            display: none;
-            min-width: 180px;
-            backdrop-filter: blur(8px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-        }
-
-        body.light-mode #annotation-context-menu {
-            background: rgba(245, 230, 211, 0.98);
-            border: 1px solid rgba(30, 41, 59, 0.2);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
-        }
-
-        #annotation-context-menu .ctx-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 8px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.75rem;
-            color: #cbd5e1;
-            transition: background 0.15s;
-        }
-
-        body.light-mode #annotation-context-menu .ctx-item {
-            color: #475569;
-        }
-
-        #annotation-context-menu .ctx-item:hover {
-            background: rgba(148, 163, 184, 0.15);
-        }
-
-        #annotation-context-menu .ctx-item.danger {
-            color: #f87171;
-        }
-
-        #annotation-context-menu .ctx-item.danger:hover {
-            background: rgba(220, 38, 38, 0.15);
-        }
-
-        #annotation-context-menu .ctx-divider {
-            height: 1px;
-            background: rgba(148, 163, 184, 0.15);
-            margin: 4px 0;
-        }
-
-        #annotation-context-menu .ctx-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 8px;
-            font-size: 0.7rem;
-            color: #94a3b8;
-        }
-
-        #annotation-context-menu .ctx-row label {
-            flex: 1;
-            font-size: 0.7rem;
-        }
-
-        #annotation-context-menu .ctx-row input[type="color"] {
-            width: 24px;
-            height: 24px;
-            border: 1px solid rgba(148, 163, 184, 0.3);
-            border-radius: 3px;
-            padding: 1px;
-            cursor: pointer;
-            background: transparent;
-        }
-
-        #annotation-context-menu .ctx-row input[type="number"] {
-            width: 50px;
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            border-radius: 4px;
-            padding: 3px 6px;
-            color: #e2e8f0;
-            font-size: 0.7rem;
-        }
-
-        body.light-mode #annotation-context-menu .ctx-row input[type="number"] {
-            background: rgba(255, 255, 255, 0.7);
-            border: 1px solid rgba(30, 41, 59, 0.2);
-            color: #1e293b;
-        }
-        /* EDIT-ONLY-END */
+        
 
         /* Temporary link line */
         .temp-link {
@@ -1547,6 +917,21 @@
             fill: none;
             pointer-events: none;
         }
+
+        #version-label {
+            position: fixed;
+            bottom: 6px;
+            right: 10px;
+            font-size: 10px;
+            opacity: 0.4;
+            color: #1e293b;
+            pointer-events: none;
+            z-index: 9999;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        body.dark-mode #version-label {
+            color: #e2e8f0;
+        }
     </style>
 </head>
 <body class="light-mode" style="cursor: default;">
@@ -1554,7 +939,7 @@
         <img src="https://mr-robotto-66.github.io/Plandala_assets/logo_black.PNG" alt="Plandala" class="header-logo">
         <div style="display: flex; align-items: baseline;">
             <h1 id="main-title" contenteditable="false">Plandala</h1>
-            <span class="subtitle" id="main-subtitle" contenteditable="false">Workflow Visualization</span>
+            <span class="subtitle" id="main-subtitle" contenteditable="false">Life of a Cat</span>
         </div>
         <div class="controls">
             <label class="theme-toggle">
@@ -1564,49 +949,19 @@
                 <span class="icon">🌙</span>
             </label>
             <div class="btn-row">
-                <!-- EDIT-ONLY-START -->
-                <button onclick="toggleEditMode()" id="edit-btn" class="btn-square" data-tip="Add, connect, or edit nodes (E)">Edit</button>
-                <!-- EDIT-ONLY-END -->
-                <button onclick="toggleDragMode()" id="drag-btn" class="btn-square active" data-tip="Drag nodes to reposition them (D)">Lock</button>
+                
             </div>
-            <!-- EDIT-ONLY-START -->
-            <span class="settings-icon" onclick="toggleSettings()" data-tip="Adjust node sizes, link opacity, and role colors">⚙</span>
-            <!-- EDIT-ONLY-END -->
+            
         </div>
     </div>
 
-    <!-- EDIT-ONLY-START -->
-    <div class="edit-mode-indicator" id="edit-indicator">
-        EDIT MODE: Double-click to add node | Click node then another to connect | Right-click node to edit/delete | Click line to edit arrow | Click title to edit
-    </div>
-
-    <div id="draw-toolbar">
-        <span>Draw:</span>
-        <button class="draw-tool active" data-tool="none" title="Node Mode" onclick="setDrawTool('none')">Nodes</button>
-        <button class="draw-tool" data-tool="select" title="Select/Move" onclick="setDrawTool('select')">Select</button>
-        <button class="draw-tool" data-tool="line" title="Draw Line" onclick="setDrawTool('line')">Line</button>
-        <button class="draw-tool" data-tool="rect" title="Draw Rectangle" onclick="setDrawTool('rect')">Rect</button>
-        <button class="draw-tool" data-tool="circle" title="Draw Circle" onclick="setDrawTool('circle')">Circle</button>
-        <button class="draw-tool" data-tool="text" title="Add Text" onclick="setDrawTool('text')">Text</button>
-        <label><input type="checkbox" id="draw-dashed"> Dashed</label>
-        <input type="color" id="draw-color" value="#94a3b8" title="Stroke/Fill Color">
-        <label>W: <input type="number" id="draw-stroke-width" value="2" min="1" max="20" style="width:36px"></label>
-    </div>
-
-    <!-- Link Editor Popover -->
-    <div id="link-editor" style="display: none;">
-        <div class="link-info" id="link-editor-info"></div>
-        <div class="arrow-modes">
-            <button class="arrow-mode-btn" data-mode="forward" onclick="setLinkArrowMode('forward')">→ Fwd</button>
-            <button class="arrow-mode-btn" data-mode="reverse" onclick="setLinkArrowMode('reverse')">← Rev</button>
-            <button class="arrow-mode-btn" data-mode="both" onclick="setLinkArrowMode('both')">↔ Both</button>
-            <button class="arrow-mode-btn" data-mode="none" onclick="setLinkArrowMode('none')">— None</button>
-        </div>
-        <button class="delete-link-btn" onclick="deleteCurrentLink()">Delete Connection</button>
-    </div>
-    <!-- EDIT-ONLY-END -->
+    
 
     <!-- Dynamic Legend (rebuilt by rebuildLegend()) -->
+    <div id="search-box">
+        <input type="text" id="search-input" placeholder="Search nodes..." autocomplete="off">
+        <span id="search-clear" title="Clear search">×</span>
+    </div>
     <div id="legend"><div id="legend-toggle">▾</div><h3>Responsibility</h3><div class="legend-item" data-role="Cat"><div class="legend-color" style="background: rgb(240, 165, 5);"></div>Cat</div><div class="legend-item" data-role="Human Servant"><div class="legend-color" style="background: rgb(59, 130, 246);"></div>Human Servant</div><div class="legend-item" data-role="Inner Monologue"><div class="legend-color" style="background: rgb(139, 92, 246);"></div>Inner Monologue</div><div class="legend-item" data-role="External Forces"><div class="legend-color" style="background: rgb(199, 194, 194);"></div>External Forces</div><div class="legend-item" data-role="Zoomies Demon"><div class="legend-color" style="background: rgb(235, 10, 205);"></div>Zoomies Demon</div><div class="legend-item" data-role="Food"><div class="legend-color" style="background: rgb(24, 192, 12);"></div>Food</div><h3 style="margin-top: 10px;">Process Types</h3><div class="legend-item" data-process-type="action"><svg viewBox="0 0 12 12" style="width: 20px; height: 20px; flex-shrink: 0;"><rect x="1.5" y="1.5" width="9" height="9" rx="2" fill="none" stroke="#94a3b8" stroke-width="0.8"></rect></svg>Action</div><div class="legend-item" data-process-type="decision"><svg viewBox="0 0 12 12" style="width: 20px; height: 20px; flex-shrink: 0;"><polygon points="6,1.5 10.5,6 6,10.5 1.5,6" fill="none" stroke="#94a3b8" stroke-width="0.8"></polygon></svg>Decision</div><div class="legend-item" data-process-type="crisis"><svg viewBox="0 0 12 12" style="width: 20px; height: 20px; flex-shrink: 0;"><polygon points="3,1.5 9,1.5 11.5,6 9,10.5 3,10.5 0.5,6" fill="none" stroke="#94a3b8" stroke-width="0.8"></polygon></svg>Crisis</div><div class="legend-item" data-process-type="external"><svg viewBox="0 0 12 12" style="width: 20px; height: 20px; flex-shrink: 0;"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#94a3b8" stroke-width="0.8"></circle></svg>External Force</div><div class="legend-item" data-process-type="waiting"><svg viewBox="0 0 12 12" style="width: 20px; height: 20px; flex-shrink: 0;"><polygon points="1.5,1.5 10.5,1.5 6,10.5" fill="none" stroke="#94a3b8" stroke-width="0.8"></polygon></svg>Waiting</div><div class="legend-clear">Clear Filter</div></div>
 
     <!-- Side Panel for Detailed Information -->
@@ -1646,128 +1001,7 @@
             </div>
     </div>
 
-    <!-- EDIT-ONLY-START -->
-    <!-- Settings Panel -->
-    <div id="settings-panel" class="">
-        <button class="close-btn" onclick="toggleSettings()">×</button>
-        <h2>Visualization Settings</h2>
-
-        <div class="settings-section">
-            <h4>Layout Controls</h4>
-            <div class="setting-item">
-                <label>Node Width</label>
-                <input type="range" id="node-width" min="80" max="200" value="130" oninput="updateNodeWidth(this.value)">
-            </div>
-            <div class="setting-item">
-                <label>Node Height</label>
-                <input type="range" id="node-height" min="30" max="80" value="40" oninput="updateNodeHeight(this.value)">
-            </div>
-            <div class="setting-item">
-                <label>Link Opacity</label>
-                <input type="range" id="link-opacity" min="0.1" max="1" step="0.1" value="0.4" oninput="updateLinkOpacity(this.value)">
-            </div>
-            <div class="setting-item">
-                <button onclick="setCurrentViewAsDefault()" style="width: 100%;">Set Current View as Default</button>
-            </div>
-        </div>
-
-        <div class="settings-section">
-            <h4>Data Management</h4>
-            <div class="setting-item">
-                <button onclick="saveToLocalStorage()" class="save-btn" style="width: 100%;">Save</button>
-            </div>
-            <div class="setting-item">
-                <button onclick="exportAsHTML()" class="export-btn" style="width: 100%;">Export HTML</button>
-            </div>
-            <div class="setting-item">
-                <button onclick="exportStrippedHTML()" style="width: 100%; background: #8b5cf6; border-color: #8b5cf6; color: white;">Publish Viewer</button>
-            </div>
-            <div class="setting-item">
-                <button onclick="clearLocalStorage()" style="width: 100%; background: #dc2626; border-color: #dc2626; color: white;">Clear Saved Data</button>
-            </div>
-            <div class="setting-item">
-                <button onclick="loadFromLocalStorage()" style="width: 100%;">Reload Saved Data</button>
-            </div>
-        </div>
-
-        <div class="settings-section">
-            <h4>Import / Export Data</h4>
-            <div class="setting-item">
-                <button onclick="exportAsJSON()" style="width: 100%; background: #0ea5e9; border-color: #0ea5e9; color: white;">Export as JSON</button>
-            </div>
-            <div class="setting-item">
-                <button onclick="importFromJSON()" style="width: 100%; background: #f59e0b; border-color: #f59e0b; color: white;">Import from JSON</button>
-            </div>
-        </div>
-
-        <div class="settings-section">
-            <h4>Category Labels</h4>
-            <div class="setting-item">
-                <label>Role Category Label</label>
-                <input type="text" id="role-category-label-input" oninput="updateRoleCategoryLabel(this.value)">
-            </div>
-            <div class="setting-item">
-                <label>Process Type Category Label</label>
-                <input type="text" id="process-type-category-label-input" oninput="updateProcessTypeCategoryLabel(this.value)">
-            </div>
-        </div>
-
-        <div class="settings-section">
-            <h4>Role Colors</h4>
-            <div id="role-color-settings"><div class="setting-item" style="display: flex; align-items: center; gap: 8px;"><label style="flex: 1 1 0%; margin-bottom: 0px;">Cat</label><input type="color" style="width: 40px; flex: 0 0 40px;"><button style="flex: 0 0 24px; width: 24px; height: 24px; padding: 0px; background: rgba(220, 38, 38, 0.3); color: rgb(248, 113, 113); border: 1px solid rgba(220, 38, 38, 0.4); border-radius: 4px; cursor: pointer; font-size: 0.9rem; line-height: 1;">×</button></div><div class="setting-item" style="display: flex; align-items: center; gap: 8px;"><label style="flex: 1 1 0%; margin-bottom: 0px;">Human Servant</label><input type="color" style="width: 40px; flex: 0 0 40px;"><button style="flex: 0 0 24px; width: 24px; height: 24px; padding: 0px; background: rgba(220, 38, 38, 0.3); color: rgb(248, 113, 113); border: 1px solid rgba(220, 38, 38, 0.4); border-radius: 4px; cursor: pointer; font-size: 0.9rem; line-height: 1;">×</button></div><div class="setting-item" style="display: flex; align-items: center; gap: 8px;"><label style="flex: 1 1 0%; margin-bottom: 0px;">Inner Monologue</label><input type="color" style="width: 40px; flex: 0 0 40px;"><button style="flex: 0 0 24px; width: 24px; height: 24px; padding: 0px; background: rgba(220, 38, 38, 0.3); color: rgb(248, 113, 113); border: 1px solid rgba(220, 38, 38, 0.4); border-radius: 4px; cursor: pointer; font-size: 0.9rem; line-height: 1;">×</button></div><div class="setting-item" style="display: flex; align-items: center; gap: 8px;"><label style="flex: 1 1 0%; margin-bottom: 0px;">External Forces</label><input type="color" style="width: 40px; flex: 0 0 40px;"><button style="flex: 0 0 24px; width: 24px; height: 24px; padding: 0px; background: rgba(220, 38, 38, 0.3); color: rgb(248, 113, 113); border: 1px solid rgba(220, 38, 38, 0.4); border-radius: 4px; cursor: pointer; font-size: 0.9rem; line-height: 1;">×</button></div><div class="setting-item" style="display: flex; align-items: center; gap: 8px;"><label style="flex: 1 1 0%; margin-bottom: 0px;">Zoomies Demon</label><input type="color" style="width: 40px; flex: 0 0 40px;"><button style="flex: 0 0 24px; width: 24px; height: 24px; padding: 0px; background: rgba(220, 38, 38, 0.3); color: rgb(248, 113, 113); border: 1px solid rgba(220, 38, 38, 0.4); border-radius: 4px; cursor: pointer; font-size: 0.9rem; line-height: 1;">×</button></div><div class="setting-item" style="display: flex; align-items: center; gap: 8px;"><label style="flex: 1 1 0%; margin-bottom: 0px;">Food</label><input type="color" style="width: 40px; flex: 0 0 40px;"><button style="flex: 0 0 24px; width: 24px; height: 24px; padding: 0px; background: rgba(220, 38, 38, 0.3); color: rgb(248, 113, 113); border: 1px solid rgba(220, 38, 38, 0.4); border-radius: 4px; cursor: pointer; font-size: 0.9rem; line-height: 1;">×</button></div></div>
-            <button onclick="addNewRole()" style="width: 100%; margin-top: 8px; background: transparent; border: 1px dashed rgba(148, 163, 184, 0.3); color: #94a3b8; padding: 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem;">+ Add New Role</button>
-        </div>
-
-        <div class="settings-section">
-            <h4>Process Types</h4>
-            <div id="process-type-settings"><div class="setting-item" style="display: flex; align-items: center; gap: 8px;"><label style="flex: 1 1 0%; margin-bottom: 0px;">Action (Rect)</label><button style="flex: 0 0 24px; width: 24px; height: 24px; padding: 0px; background: rgba(220, 38, 38, 0.3); color: rgb(248, 113, 113); border: 1px solid rgba(220, 38, 38, 0.4); border-radius: 4px; cursor: pointer; font-size: 0.9rem; line-height: 1;">×</button></div><div class="setting-item" style="display: flex; align-items: center; gap: 8px;"><label style="flex: 1 1 0%; margin-bottom: 0px;">Decision (Diamond)</label><button style="flex: 0 0 24px; width: 24px; height: 24px; padding: 0px; background: rgba(220, 38, 38, 0.3); color: rgb(248, 113, 113); border: 1px solid rgba(220, 38, 38, 0.4); border-radius: 4px; cursor: pointer; font-size: 0.9rem; line-height: 1;">×</button></div><div class="setting-item" style="display: flex; align-items: center; gap: 8px;"><label style="flex: 1 1 0%; margin-bottom: 0px;">Crisis (Hexagon)</label><button style="flex: 0 0 24px; width: 24px; height: 24px; padding: 0px; background: rgba(220, 38, 38, 0.3); color: rgb(248, 113, 113); border: 1px solid rgba(220, 38, 38, 0.4); border-radius: 4px; cursor: pointer; font-size: 0.9rem; line-height: 1;">×</button></div><div class="setting-item" style="display: flex; align-items: center; gap: 8px;"><label style="flex: 1 1 0%; margin-bottom: 0px;">External Force (Circle)</label><button style="flex: 0 0 24px; width: 24px; height: 24px; padding: 0px; background: rgba(220, 38, 38, 0.3); color: rgb(248, 113, 113); border: 1px solid rgba(220, 38, 38, 0.4); border-radius: 4px; cursor: pointer; font-size: 0.9rem; line-height: 1;">×</button></div><div class="setting-item" style="display: flex; align-items: center; gap: 8px;"><label style="flex: 1 1 0%; margin-bottom: 0px;">Waiting (Triangle)</label><button style="flex: 0 0 24px; width: 24px; height: 24px; padding: 0px; background: rgba(220, 38, 38, 0.3); color: rgb(248, 113, 113); border: 1px solid rgba(220, 38, 38, 0.4); border-radius: 4px; cursor: pointer; font-size: 0.9rem; line-height: 1;">×</button></div></div>
-            <button onclick="addProcessType()" style="width: 100%; margin-top: 8px; background: transparent; border: 1px dashed rgba(148, 163, 184, 0.3); color: #94a3b8; padding: 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem;">+ Add New Process Type</button>
-        </div>
-    </div>
-
-    <!-- Node Edit Modal -->
-    <div id="node-modal" class="">
-        <div class="modal-content">
-            <h3 id="modal-title">Edit Node</h3>
-            <div class="form-group">
-                <label for="node-name">Name</label>
-                <input type="text" id="node-name" placeholder="Node name">
-            </div>
-            <div class="form-group">
-                <label for="node-role">Role</label>
-                <select id="node-role"></select>
-            </div>
-            <div class="form-group">
-                <label for="node-process-type">Process Type</label>
-                <select id="node-process-type"></select>
-            </div>
-            <div class="form-group" style="display:flex;gap:10px;">
-                <div style="flex:1">
-                    <label for="node-width-input">Width</label>
-                    <input type="number" id="node-width-input" placeholder="" min="60" max="300">
-                </div>
-                <div style="flex:1">
-                    <label for="node-height-input">Height</label>
-                    <input type="number" id="node-height-input" placeholder="" min="20" max="120">
-                </div>
-            </div>
-            <div class="form-group">
-                <label for="node-desc">Description</label>
-                <textarea id="node-desc" placeholder="Node description"></textarea>
-            </div>
-            <div class="form-group">
-                <label>Additional Resources</label>
-                <div id="resource-rows"></div>
-                <button type="button" class="btn-add-resource" onclick="addResourceRow()">+ Add Resource</button>
-            </div>
-            <div class="modal-buttons">
-                <button class="btn-secondary" onclick="closeNodeModal()">Cancel</button>
-                <button class="btn-danger" id="delete-node-btn" onclick="deleteCurrentNode()" style="display: block;">Delete</button>
-                <button class="btn-primary" onclick="saveNodeFromModal()">Save</button>
-            </div>
-        </div>
-    </div>
-    <!-- EDIT-ONLY-END -->
+    
 
     <div id="controls">
         <button onclick="zoomIn()">Zoom In (+)</button>
@@ -1778,13 +1012,12 @@
     </div>
 
     <div class="instructions">
-        Click activities to see connections and details | Click legend roles to filter | Use drag mode to reposition nodes |
-        Edit mode: double-click to add, click two nodes to connect, right-click to edit/delete
+        Click activities to see connections and details | Click legend roles to filter | Use search bar to find nodes
     </div>
 
-    <div id="tooltip" class="" style="left: 508px; top: 116px;">
-        <h4>Ignore Human 12 Min</h4>
-        <p>The human is awake and eager for morning cuddles? Absolutely not. Stare at the wall. Lick the floor. Do anything except acknowledge their existence. Dominance must be established before breakfast.</p>
+    <div id="tooltip" class="" style="left: 632px; top: 478px;">
+        <h4>Purr and Cuddle</h4>
+        <p>Deploy emergency cuddle protocol. Maximum purr volume. Slow blinks. Knead the human's chest. This is not genuine affection — this is damage control. The purr is a propaganda machine.</p>
         <span class="role" style="background: rgb(240, 165, 5);">Cat</span>
     </div>
 
@@ -1801,16 +1034,18 @@
         const STORAGE_KEY = 'plandala-workflow-data';
 
         // State management
-        let isDragMode = false;
+        // Drag mode is now currentDrawTool === 'drag'
         let isEditMode = false;
         let selectedRole = null;
         let selectedProcessType = null;
         let selectedResourceFilter = false;
+        let searchQuery = '';
         let selectedNode = null;
         let linkSourceNode = null; // For creating connections
         let isLightMode = true;
         let editingNodeId = null; // For modal
         let editingLink = null; // For link editor popover
+        let selectedLink = null; // Link currently showing waypoint handles
 
         // Nav links
         let navLinks = [];
@@ -1828,13 +1063,25 @@
         let nodeWidth = 130;
         let nodeHeight = 40;
         let linkOpacity = 0.4;
-        let defaultZoomLevel = 0.8;
-        let defaultPanX = 50;
-        let defaultPanY = 50;
+        let linkWidth = 3.5;
+        let defaultZoomLevel = 0.3;
+        let defaultPanX = 540.7174461043461;
+        let defaultPanY = -263.6540536927602;
 
         // Per-node dimension helpers (fall back to global defaults)
-        function getNodeW(node) { return node.width || nodeWidth; }
-        function getNodeH(node) { return node.height || nodeHeight; }
+        const circleDefaultSize = 60;
+        function getNodeW(node) {
+            if (node.width) return node.width;
+            const pt = processTypes[node.processType] || Object.values(processTypes)[0];
+            if (pt && pt.shape === 'circle') return circleDefaultSize;
+            return nodeWidth;
+        }
+        function getNodeH(node) {
+            if (node.height) return node.height;
+            const pt = processTypes[node.processType] || Object.values(processTypes)[0];
+            if (pt && pt.shape === 'circle') return getNodeW(node);
+            return nodeHeight;
+        }
 
         // Category labels (user-customizable)
         let roleCategoryLabel = 'Responsibility';
@@ -1879,8 +1126,8 @@
     }
 };
 
-        // Fixed link color
-        const linkColor = '#6b7280';
+        // Link color (user-customizable)
+        let linkColor = '#ff841f';
 
         // Configuration constants
         const CONFIG = {
@@ -2451,8 +1698,8 @@
         "name": "Bird Appears",
         "role": "External Forces",
         "processType": "external",
-        "x": 400,
-        "y": 1200,
+        "x": 401.4283142089844,
+        "y": 834.3560791015625,
         "desc": "A sparrow has landed on the windowsill. It is 4 inches long. It weighs less than a AA battery. It has just become the most important thing in the universe.",
         "resources": [],
         "width": 160,
@@ -2859,8 +2106,8 @@
         "name": "FIGHT",
         "role": "Cat",
         "processType": "decision",
-        "x": 1250,
-        "y": 1060,
+        "x": 1301.302978515625,
+        "y": 1057.1497802734375,
         "desc": "",
         "resources": [],
         "width": 30,
@@ -2871,7 +2118,7 @@
         "name": "Puff Up 3x Size",
         "role": "Cat",
         "processType": "action",
-        "x": 1250,
+        "x": 1301.302978515625,
         "y": 1130,
         "desc": "Activate maximum floof protocol. Every hair stands at attention. The cat is now a spherical cloud of rage and static electricity. It looks like an angry dandelion.",
         "resources": [],
@@ -2883,7 +2130,7 @@
         "name": "Hiss at Vacuum",
         "role": "Cat",
         "processType": "action",
-        "x": 1250,
+        "x": 1301.3028564453125,
         "y": 1230,
         "desc": "Unleash the hiss — that primal, guttural sound that says 'I am a descendant of lions and I will END you.' The vacuum, lacking ears or a soul, is unmoved.",
         "resources": [],
@@ -2895,8 +2142,8 @@
         "name": "Vacuum Doesn't Care",
         "role": "External Forces",
         "processType": "external",
-        "x": 1250,
-        "y": 1330,
+        "x": 1299.8778076171875,
+        "y": 1348.5260009765625,
         "desc": "The vacuum continues its relentless advance. It does not flinch. It does not negotiate. It is an unfeeling machine and it is winning. The cat's threats mean nothing to it.",
         "resources": [],
         "width": 160,
@@ -2907,8 +2154,8 @@
         "name": "Retreat Under Bed",
         "role": "Cat",
         "processType": "action",
-        "x": 1250,
-        "y": 1430,
+        "x": 1299.8778076171875,
+        "y": 1469.9022216796875,
         "desc": "Strategic withdrawal to the fortress beneath the bed. This is not cowardice — this is a tactical repositioning. The cat will regroup. The cat will plan. The cat will have its revenge.",
         "resources": [],
         "width": 160,
@@ -2919,8 +2166,8 @@
         "name": "Compose Revenge",
         "role": "Inner Monologue",
         "processType": "action",
-        "x": 1250,
-        "y": 1530,
+        "x": 1299.8779296875,
+        "y": 1564.201904296875,
         "desc": "In the darkness under the bed, a plan forms. It is elegant. It is terrible. It involves a hairball and the human's favorite pillow. Justice is patient, and justice is disgusting.",
         "resources": [],
         "width": 160,
@@ -2931,8 +2178,8 @@
         "name": "Wait 3 Hours",
         "role": "Cat",
         "processType": "waiting",
-        "x": 1250,
-        "y": 1630,
+        "x": 1299.8778076171875,
+        "y": 1658.501708984375,
         "desc": "Patience. The vacuum will stop eventually. The human will go to sleep. And then... then the revenge shall be delivered. 3 hours of seething, plotting, and occasionally napping.",
         "resources": [],
         "width": 160,
@@ -2943,8 +2190,8 @@
         "name": "Hairball on Pillow",
         "role": "Cat",
         "processType": "action",
-        "x": 1250,
-        "y": 1730,
+        "x": 1299.8779296875,
+        "y": 1748.5260009765625,
         "desc": "Execute Operation Wet Surprise. Deposit a warm, freshly-manufactured hairball directly on the human's pillow. Center it perfectly. This is not petty — this is proportional response.",
         "resources": [],
         "width": 160,
@@ -2955,8 +2202,8 @@
         "name": "Justice Served",
         "role": "Cat",
         "processType": "action",
-        "x": 1250,
-        "y": 1830,
+        "x": 1299.8779296875,
+        "y": 1838.5504150390625,
         "desc": "The cat watches from across the room as the human discovers the offering. The scream is music. The cat purrs. Balance has been restored to the universe. Until next Saturday.",
         "resources": [],
         "width": 160,
@@ -2967,8 +2214,8 @@
         "name": "FLIGHT",
         "role": "Cat",
         "processType": "decision",
-        "x": 1550,
-        "y": 1060,
+        "x": 1507.24755859375,
+        "y": 1052.8746337890625,
         "desc": "",
         "resources": [],
         "width": 30,
@@ -2979,8 +2226,8 @@
         "name": "Teleport to Highest Shelf",
         "role": "Cat",
         "processType": "action",
-        "x": 1550,
-        "y": 1130,
+        "x": 1501.54736328125,
+        "y": 1129.9998779296875,
         "desc": "The cat defies physics and appears on a shelf 7 feet high that no one has ever seen it reach before. There are no witnesses to the ascent. It simply IS there now. Perhaps it always was.",
         "resources": [],
         "width": 160,
@@ -2991,8 +2238,8 @@
         "name": "Remain 6 Hours",
         "role": "Cat",
         "processType": "waiting",
-        "x": 1550,
-        "y": 1230,
+        "x": 1504.3974609375,
+        "y": 1232.85009765625,
         "desc": "The vacuum ran for 20 minutes. The cat will remain on the shelf for 6 hours. This is a proportional response in cat math. The human offers treats. The cat declines. Trust has been broken.",
         "resources": [],
         "width": 160,
@@ -3003,8 +2250,8 @@
         "name": "Safe?",
         "role": "Cat",
         "processType": "decision",
-        "x": 1550,
-        "y": 1330,
+        "x": 1504.3974609375,
+        "y": 1328.574951171875,
         "desc": "Is it truly safe? The vacuum is put away but it could come back. It ALWAYS comes back. Can the cat ever truly be safe in a world that contains vacuums?",
         "resources": [],
         "width": 160,
@@ -3015,8 +2262,8 @@
         "name": "Check 47 Times",
         "role": "Cat",
         "processType": "action",
-        "x": 1550,
-        "y": 1450,
+        "x": 1505.8223876953125,
+        "y": 1445.724853515625,
         "desc": "Peer over the edge of the shelf. Is the vacuum there? No. Look again. Still no. But what if it's hiding? Check again. And again. 47 times total. The cat counts. The cat always counts.",
         "resources": [],
         "width": 160,
@@ -3027,8 +2274,8 @@
         "name": "Finally Descend",
         "role": "Cat",
         "processType": "action",
-        "x": 1550,
-        "y": 1550,
+        "x": 1505.8223876953125,
+        "y": 1548.574951171875,
         "desc": "After extensive reconnaissance, the cat descends with the caution of a bomb disposal technician. Each paw placed deliberately. Touch the floor. Freeze. Listen. No vacuum. Proceed. PTSD will linger for days.",
         "resources": [],
         "width": 160,
@@ -3327,8 +2574,8 @@
         "name": "NO",
         "role": "Cat",
         "processType": "decision",
-        "x": 860,
-        "y": 1100,
+        "x": 580.1907958984375,
+        "y": 1074.8319091796875,
         "desc": "",
         "resources": [],
         "width": 30,
@@ -3339,8 +2586,8 @@
         "name": "YES",
         "role": "Cat",
         "processType": "decision",
-        "x": 280,
-        "y": 1370,
+        "x": -28.523588180541992,
+        "y": 1344.805419921875,
         "desc": "",
         "resources": [],
         "width": 30,
@@ -3351,8 +2598,8 @@
         "name": "Acceptable Kibble",
         "role": "Cat",
         "processType": "action",
-        "x": 280,
-        "y": 1430,
+        "x": -28.93433380126953,
+        "y": 1407.91455078125,
         "desc": "Against all odds, the kibble passes the taste test. The cat eats with the reluctant acceptance of someone eating airport food. It's not GOOD, but it'll do. Barely.",
         "resources": [],
         "width": 160,
@@ -3363,8 +2610,8 @@
         "name": "YES",
         "role": "Cat",
         "processType": "decision",
-        "x": 280,
-        "y": 1740,
+        "x": -32.57716369628906,
+        "y": 1716.0240478515625,
         "desc": "",
         "resources": [],
         "width": 30,
@@ -3375,8 +2622,8 @@
         "name": "Correct Wet Food!",
         "role": "Cat",
         "processType": "action",
-        "x": 280,
-        "y": 1800,
+        "x": -32.6585578918457,
+        "y": 1776.955322265625,
         "desc": "JACKPOT. The human has, through sheer luck or divine intervention, selected the correct flavor. The cat descends upon it like a tiny furry tornado of approval.",
         "resources": [],
         "width": 160,
@@ -3387,8 +2634,8 @@
         "name": "NO",
         "role": "Zoomies Demon",
         "processType": "decision",
-        "x": 1260,
-        "y": 1300,
+        "x": 979.2588500976562,
+        "y": 1275.7735595703125,
         "desc": "",
         "resources": [],
         "width": 30,
@@ -3399,8 +2646,8 @@
         "name": "NO",
         "role": "Cat",
         "processType": "decision",
-        "x": 1260,
-        "y": 2070,
+        "x": 972.0668334960938,
+        "y": 2044.46630859375,
         "desc": "",
         "resources": [],
         "width": 30,
@@ -3412,687 +2659,1140 @@
     {
         "source": "wake1",
         "target": "wake2",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "wake2",
         "target": "wake2_no",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "wake2_no",
         "target": "wake3",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "wake3",
         "target": "wake4",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "wake4",
         "target": "wake5",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "wake5",
         "target": "hub",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "wake2",
         "target": "wake2_yes",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "wake2_yes",
         "target": "wake6",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "wake6",
         "target": "hub",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hub",
         "target": "hunger1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger1",
         "target": "hunger2",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger2",
         "target": "hunger2_yes",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger2_yes",
         "target": "hunger3",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger3",
         "target": "hunger4",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger4",
         "target": "hunger5",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger5",
         "target": "hunger6",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger6",
         "target": "hunger6_no",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger6_no",
         "target": "hunger7",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger7",
         "target": "hunger8",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger8",
         "target": "hunger9",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger9",
         "target": "hunger9_no",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger9_no",
         "target": "hunger10",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger10",
         "target": "hunger11",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger11",
         "target": "hunger12",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger12",
         "target": "hunger13",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger13",
         "target": "hunger14",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger14",
         "target": "hunger15",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger2",
         "target": "hunger2_no",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger2_no",
         "target": "hunger_ok",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger6",
         "target": "hunger6_yes",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger6_yes",
         "target": "hunger_accept",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger9",
         "target": "hunger9_yes",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger9_yes",
         "target": "hunger_right",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hub",
         "target": "attention1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "attention1",
         "target": "attention2",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "attention2",
         "target": "attention3",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "attention3",
         "target": "attention4",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "attention4",
         "target": "attention4_yes",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "attention4_yes",
         "target": "attention5",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "attention5",
         "target": "attention6",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "attention6",
         "target": "attention7",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "attention7",
         "target": "attention8",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "attention8",
         "target": "attention3",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": "top",
+        "targetAnchor": "right"
     },
     {
         "source": "attention7",
         "target": "attention9",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "attention9",
         "target": "attention10",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "attention10",
         "target": "attention11",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "attention11",
         "target": "attention12",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "attention4",
         "target": "attention4_no",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "attention4_no",
         "target": "attention3",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hub",
         "target": "bird1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "bird1",
         "target": "bird2",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "bird2",
         "target": "bird3",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "bird3",
         "target": "bird4",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "bird4",
         "target": "bird5",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "bird5",
         "target": "bird5_yes",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "bird5_yes",
         "target": "bird6",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "bird6",
         "target": "bird7",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "bird7",
         "target": "bird8",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "bird8",
         "target": "bird9",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "bird9",
         "target": "bird10",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "bird10",
         "target": "bird11",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "bird11",
         "target": "bird12",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "bird12",
         "target": "bird13",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hub",
         "target": "zoomies1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies1",
         "target": "zoomies2",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies2",
         "target": "zoomies3",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies3",
         "target": "zoomies4",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies4",
         "target": "zoomies5",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies5",
         "target": "zoomies6",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies6",
         "target": "zoomies6_yes",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies6_yes",
         "target": "zoomies7",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies7",
         "target": "zoomies8",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies8",
         "target": "zoomies9",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies6",
         "target": "zoomies6_no",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies6_no",
         "target": "zoomies9",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": "bottom",
+        "targetAnchor": "left"
     },
     {
         "source": "zoomies9",
         "target": "zoomies10",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies10",
         "target": "zoomies11",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies11",
         "target": "zoomies12",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies12",
         "target": "zoomies13",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies13",
         "target": "zoomies13_yes",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies13_yes",
         "target": "zoomies14",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies14",
         "target": "zoomies15",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies13",
         "target": "zoomies13_no",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hub",
         "target": "vacuum1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [
+            {
+                "x": 1158.3627089236777,
+                "y": 712.5457996341325
+            }
+        ],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum1",
         "target": "vacuum2",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum2",
         "target": "vacuum3",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum3",
         "target": "vacuum3_fight",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum3_fight",
         "target": "vacuum4",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum4",
         "target": "vacuum5",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum5",
         "target": "vacuum6",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum6",
         "target": "vacuum7",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum7",
         "target": "vacuum8",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum8",
         "target": "vacuum9",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum9",
         "target": "vacuum10",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum10",
         "target": "vacuum11",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum3",
         "target": "vacuum3_flight",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum3_flight",
         "target": "vacuum12",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum12",
         "target": "vacuum13",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum13",
         "target": "vacuum14",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum14",
         "target": "vacuum15",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum15",
         "target": "vacuum16",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hub",
         "target": "noise1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [
+            {
+                "x": 1153.4746771733994,
+                "y": 645.0383839385112
+            }
+        ],
+        "sourceAnchor": "right",
+        "targetAnchor": null
     },
     {
         "source": "noise1",
         "target": "noise2",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "noise2",
         "target": "noise3",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "noise3",
         "target": "noise4",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "noise4",
         "target": "noise5",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "noise5",
         "target": "noise5_idk",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "noise5_idk",
         "target": "noise6",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "noise6",
         "target": "noise7",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "noise7",
         "target": "noise8",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "noise8",
         "target": "noise9",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "noise9",
         "target": "noise10",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "noise10",
         "target": "noise11",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "hunger15",
         "target": "nap1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": "bottom",
+        "targetAnchor": null
     },
     {
         "source": "hunger_ok",
         "target": "nap1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [
+            {
+                "x": 540.5670221075939,
+                "y": 1304.7968784921745
+            },
+            {
+                "x": 590.2709614951152,
+                "y": 2052.843933226967
+            }
+        ],
+        "sourceAnchor": "right",
+        "targetAnchor": "top"
     },
     {
         "source": "hunger_accept",
         "target": "nap1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [
+            {
+                "x": -128.16498945412795,
+                "y": 2081.921194154924
+            },
+            {
+                "x": 25.821062744324564,
+                "y": 2501.657425126699
+            }
+        ],
+        "sourceAnchor": "bottom",
+        "targetAnchor": "left"
     },
     {
         "source": "hunger_right",
         "target": "nap1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [
+            {
+                "x": 38.239340357232415,
+                "y": 2476.8211700444294
+            }
+        ],
+        "sourceAnchor": "bottom",
+        "targetAnchor": "left"
     },
     {
         "source": "attention12",
         "target": "nap1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "bird13",
         "target": "nap1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": "bottom",
+        "targetAnchor": null
     },
     {
         "source": "zoomies15",
         "target": "nap1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "zoomies13_no",
         "target": "nap1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum11",
         "target": "nap1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "vacuum16",
         "target": "nap1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": "bottom",
+        "targetAnchor": null
     },
     {
         "source": "noise11",
         "target": "nap1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": "bottom",
+        "targetAnchor": null
     },
     {
         "source": "nap1",
         "target": "nap2",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "nap2",
         "target": "nap2_yes",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "nap2_yes",
         "target": "nap3",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "nap3",
         "target": "nap4",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "nap2",
         "target": "nap2_no",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "nap2_no",
         "target": "nap5",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "nap4",
         "target": "nap6",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "nap5",
         "target": "nap6",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "nap6",
         "target": "nap7",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "nap7",
         "target": "nap8",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "nap8",
         "target": "nap9",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "nap9",
         "target": "nap10",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [],
+        "sourceAnchor": null,
+        "targetAnchor": null
     },
     {
         "source": "nap10",
         "target": "wake1",
-        "arrowMode": "none"
+        "arrowMode": "none",
+        "waypoints": [
+            {
+                "x": -66.7988941836586,
+                "y": 2559.975506128059
+            },
+            {
+                "x": 45.68066854273604,
+                "y": 290.84781053268404
+            }
+        ],
+        "sourceAnchor": "left",
+        "targetAnchor": "left"
     }
 ];
 
@@ -4335,7 +4035,7 @@
         // Mousedown for drawing annotations
         svg.on('mousedown', (event) => {
             if (!isEditMode) return;
-            if (currentDrawTool === 'none' || currentDrawTool === 'select') return;
+            if (currentDrawTool === 'none' || currentDrawTool === 'select' || currentDrawTool === 'drag') return;
             if (!isCanvasBackground(event.target)) return;
             if (event.button !== 0) return;
 
@@ -4372,19 +4072,29 @@
             anchorCache = new Map();
         }
 
-        function calculateOptimalAnchors(sourceNode, targetNode) {
-            // Check cache first
-            const cacheKey = `${sourceNode.id}-${targetNode.id}-${sourceNode.x}-${sourceNode.y}-${targetNode.x}-${targetNode.y}`;
+        function calculateOptimalAnchors(sourceNode, targetNode, link) {
+            const srcAnchorOverride = link && link.sourceAnchor ? link.sourceAnchor : null;
+            const tgtAnchorOverride = link && link.targetAnchor ? link.targetAnchor : null;
+
+            // If both anchors are manually set, return immediately
+            if (srcAnchorOverride && tgtAnchorOverride) {
+                return { source: srcAnchorOverride, target: tgtAnchorOverride };
+            }
+
+            // Check cache (include overrides in cache key)
+            const cacheKey = `${sourceNode.id}-${targetNode.id}-${sourceNode.x}-${sourceNode.y}-${targetNode.x}-${targetNode.y}-${srcAnchorOverride || 'auto'}-${tgtAnchorOverride || 'auto'}`;
             if (anchorCache.has(cacheKey)) {
                 return anchorCache.get(cacheKey);
             }
 
             const sides = ['top', 'bottom', 'left', 'right'];
+            const sourceSides = srcAnchorOverride ? [srcAnchorOverride] : sides;
+            const targetSides = tgtAnchorOverride ? [tgtAnchorOverride] : sides;
             let minDistance = Infinity;
-            let bestAnchors = { source: 'right', target: 'left' };
+            let bestAnchors = { source: srcAnchorOverride || 'right', target: tgtAnchorOverride || 'left' };
 
-            for (const sourceSide of sides) {
-                for (const targetSide of sides) {
+            for (const sourceSide of sourceSides) {
+                for (const targetSide of targetSides) {
                     const sourcePoint = getAnchorPoint(sourceNode, sourceSide);
                     const targetPoint = getAnchorPoint(targetNode, targetSide);
                     const distance = Math.hypot(targetPoint.x - sourcePoint.x, targetPoint.y - sourcePoint.y);
@@ -4472,11 +4182,22 @@
             const target = nodeMap.get(d.target);
             if (!source || !target) return '';
 
-            const { source: sourceAnchor, target: targetAnchor } = calculateOptimalAnchors(source, target);
+            const { source: sourceAnchor, target: targetAnchor } = calculateOptimalAnchors(source, target, d);
             const sourcePoint = getAnchorPoint(source, sourceAnchor);
             const targetPoint = getAnchorPoint(target, targetAnchor);
-            const { cp1x, cp1y, cp2x, cp2y } = getControlPoints(sourcePoint, targetPoint, sourceAnchor, targetAnchor);
 
+            const waypoints = d.waypoints || [];
+            if (waypoints.length > 0) {
+                // Build point array and use Catmull-Rom spline through all points
+                const points = [sourcePoint, ...waypoints, targetPoint];
+                return d3.line()
+                    .x(p => p.x)
+                    .y(p => p.y)
+                    .curve(d3.curveCatmullRom.alpha(0.5))(points);
+            }
+
+            // No waypoints: original cubic Bezier
+            const { cp1x, cp1y, cp2x, cp2y } = getControlPoints(sourcePoint, targetPoint, sourceAnchor, targetAnchor);
             return `M ${sourcePoint.x},${sourcePoint.y} C ${cp1x},${cp1y} ${cp2x},${cp2y} ${targetPoint.x},${targetPoint.y}`;
         }
 
@@ -4494,15 +4215,113 @@
             const linkElements = g.selectAll('.link')
                 .data(links, d => `${d.source}-${d.target}`)
                 .join('path')
-                .attr('class', d => 'link' + (isEditMode ? ' clickable' : ''))
+                .attr('class', d => 'link' + (isEditMode ? ' clickable' : '') + (d === selectedLink ? ' selected-link' : ''))
                 .attr('d', createBezierPath)
-                .attr('stroke', linkColor)
+                .attr('stroke', getLinkDisplayColor())
                 .attr('opacity', linkOpacity)
-                .on('click', isEditMode ? handleLinkClick : null);
+                .on('click', isEditMode ? handleLinkClick : null)
+                .on('dblclick', isEditMode ? handleLinkDblClick : null);
 
             applyLinkMarkers(linkElements, '');
 
             window.linkElements = linkElements;
+
+            // Draw waypoint handles for the selected link
+            g.selectAll('.waypoint-group').remove();
+            if (selectedLink && isEditMode && selectedLink.waypoints && selectedLink.waypoints.length > 0) {
+                const wpGroup = g.append('g').attr('class', 'waypoint-group');
+                const wpData = selectedLink.waypoints.map((wp, i) => ({ ...wp, index: i, link: selectedLink }));
+
+                wpGroup.selectAll('.waypoint-handle')
+                    .data(wpData)
+                    .join('circle')
+                    .attr('class', 'waypoint-handle')
+                    .attr('cx', d => d.x)
+                    .attr('cy', d => d.y)
+                    .attr('r', 5)
+                    .on('contextmenu', function(event, d) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        d.link.waypoints.splice(d.index, 1);
+                        clearAnchorCache();
+                        drawLinks();
+                    })
+                    .call(waypointDragBehavior());
+            }
+        }
+
+        function handleLinkDblClick(event, d) {
+            event.preventDefault();
+            event.stopPropagation();
+            if (!isEditMode) return;
+
+            const { x, y } = getSVGCoords(event);
+
+            if (!d.waypoints) d.waypoints = [];
+
+            // Insert waypoint at the position closest to click along the path
+            // For simplicity, find the best insertion index by distance to adjacent segments
+            if (d.waypoints.length === 0) {
+                d.waypoints.push({ x, y });
+            } else {
+                const source = nodeMap.get(d.source);
+                const target = nodeMap.get(d.target);
+                if (!source || !target) return;
+
+                const { source: srcAnch, target: tgtAnch } = calculateOptimalAnchors(source, target, d);
+                const srcPt = getAnchorPoint(source, srcAnch);
+                const tgtPt = getAnchorPoint(target, tgtAnch);
+
+                const allPts = [srcPt, ...d.waypoints, tgtPt];
+                let bestIdx = d.waypoints.length; // default: append before target
+                let bestDist = Infinity;
+
+                for (let i = 0; i < allPts.length - 1; i++) {
+                    const midX = (allPts[i].x + allPts[i + 1].x) / 2;
+                    const midY = (allPts[i].y + allPts[i + 1].y) / 2;
+                    const dist = Math.hypot(x - midX, y - midY);
+                    if (dist < bestDist) {
+                        bestDist = dist;
+                        bestIdx = i; // insert after allPts[i], which is waypoints index i - 1 + 1 = i (since allPts[0] is source)
+                    }
+                }
+                // bestIdx in allPts corresponds to waypoints index bestIdx (since allPts[0] is source, waypoints starts at index 1)
+                // Insert into waypoints at position bestIdx (clamped)
+                const wpInsertIdx = Math.max(0, Math.min(bestIdx, d.waypoints.length));
+                d.waypoints.splice(wpInsertIdx, 0, { x, y });
+            }
+
+            selectedLink = d;
+            editingLink = d;
+            clearAnchorCache();
+            drawLinks();
+            // Update clear waypoints button visibility if editor is open
+            const clearBtn = document.getElementById('clear-waypoints-btn');
+            if (clearBtn) clearBtn.style.display = d.waypoints.length > 0 ? 'block' : 'none';
+        }
+
+        function waypointDragBehavior() {
+            return d3.drag()
+                .on('start', function(event) {
+                    d3.select(this).attr('r', 7);
+                    event.sourceEvent.stopPropagation();
+                })
+                .on('drag', function(event, d) {
+                    d.x = event.x;
+                    d.y = event.y;
+                    d.link.waypoints[d.index].x = event.x;
+                    d.link.waypoints[d.index].y = event.y;
+                    d3.select(this).attr('cx', event.x).attr('cy', event.y);
+                    // Update just this link's path
+                    clearAnchorCache();
+                    if (window.linkElements) {
+                        window.linkElements.filter(l => l === d.link).attr('d', createBezierPath);
+                    }
+                })
+                .on('end', function(event) {
+                    d3.select(this).attr('r', 5);
+                    clearAnchorCache();
+                });
         }
 
         function appendNodeShape(selection) {
@@ -4584,13 +4403,13 @@
 
             const drag = d3.drag()
                 .on('start', function(event, d) {
-                    if (isDragMode) {
+                    if (currentDrawTool === 'drag') {
                         d3.select(this).classed('dragging', true);
                         d3.select('body').style('cursor', 'grabbing');
                     }
                 })
                 .on('drag', function(event, d) {
-                    if (isDragMode) {
+                    if (currentDrawTool === 'drag') {
                         d.x = event.x;
                         d.y = event.y;
                         d3.select(this).attr('transform', `translate(${d.x - getNodeW(d)/2}, ${d.y})`);
@@ -4598,9 +4417,9 @@
                     }
                 })
                 .on('end', function(event, d) {
-                    if (isDragMode) {
+                    if (currentDrawTool === 'drag') {
                         d3.select(this).classed('dragging', false);
-                        d3.select('body').style('cursor', 'default');
+                        d3.select('body').style('cursor', 'grab');
                         clearAnchorCache();
                         // Final update to ensure links are accurate
                         if (window.linkElements) {
@@ -4667,469 +4486,7 @@
         function handleLinkClick() {}
         function handleNodeRightClick() {}
 
-        // EDIT-ONLY-START
-        // ==================== EDIT MODE FUNCTIONS ====================
-
-        function toggleEditMode() {
-            isEditMode = !isEditMode;
-            const btn = document.getElementById('edit-btn');
-            const indicator = document.getElementById('edit-indicator');
-            const drawToolbar = document.getElementById('draw-toolbar');
-
-            const titleEl = document.getElementById('main-title');
-            const subtitleEl = document.getElementById('main-subtitle');
-
-            if (isEditMode) {
-                btn.textContent = 'Exit Edit';
-                btn.classList.add('edit-active');
-                indicator.classList.add('visible');
-                drawToolbar.classList.add('visible');
-                titleEl.contentEditable = 'true';
-                subtitleEl.contentEditable = 'true';
-                // Disable drag mode when entering edit mode
-                if (isDragMode) {
-                    toggleDragMode();
-                }
-            } else {
-                btn.textContent = 'Edit';
-                btn.classList.remove('edit-active');
-                indicator.classList.remove('visible');
-                drawToolbar.classList.remove('visible');
-                titleEl.contentEditable = 'false';
-                subtitleEl.contentEditable = 'false';
-                cancelLinkCreation();
-                closeLinkEditor();
-                setDrawTool('none');
-                deselectAnnotation();
-                closeAnnotationContextMenu();
-            }
-            rebuildNavLinks();
-            // Re-draw links to update clickability
-            drawLinks();
-        }
-
-        function createNewNode(x, y) {
-            // Generate new ID
-            const maxId = nodes.reduce((max, n) => Math.max(max, n.id), 0);
-            const newId = maxId + 1;
-
-            // Validate and constrain node position within reasonable bounds
-            const constrainedX = Math.max(50, Math.min(x, CONFIG.SVG_WIDTH - 50));
-            const constrainedY = Math.max(30, Math.min(y, CONFIG.SVG_HEIGHT - 30));
-
-            const newNode = {
-                id: newId,
-                name: 'New Node',
-                role: Object.keys(roleColors)[0] || 'Default',
-                processType: Object.keys(processTypes)[0] || 'default-1',
-                x: constrainedX,
-                y: constrainedY,
-                desc: 'New node description',
-                resources: []
-            };
-
-            nodes.push(newNode);
-            rebuildMaps();
-            drawNodes();
-
-            // Open edit modal for the new node
-            editingNodeId = newId;
-            openNodeModal(newNode, true);
-        }
-
-        function addResourceRow(text = '', url = '') {
-            const container = document.getElementById('resource-rows');
-            const row = document.createElement('div');
-            row.className = 'resource-row';
-
-            // Create inputs safely without innerHTML to prevent XSS
-            const textInput = document.createElement('input');
-            textInput.type = 'text';
-            textInput.placeholder = 'Display text';
-            textInput.className = 'resource-text';
-            textInput.value = text;
-
-            const urlInput = document.createElement('input');
-            urlInput.type = 'text';
-            urlInput.placeholder = 'Link (URL or file path)';
-            urlInput.className = 'resource-url';
-            urlInput.value = url;
-
-            const removeBtn = document.createElement('button');
-            removeBtn.type = 'button';
-            removeBtn.className = 'btn-remove-resource';
-            removeBtn.textContent = '×';
-            removeBtn.onclick = function() { this.parentElement.remove(); };
-
-            row.appendChild(textInput);
-            row.appendChild(urlInput);
-            row.appendChild(removeBtn);
-            container.appendChild(row);
-        }
-
-        function populateResourceRows(resources) {
-            const container = document.getElementById('resource-rows');
-            container.innerHTML = '';
-            resources.forEach(r => {
-                if (typeof r === 'string') {
-                    addResourceRow(r, '');
-                } else {
-                    addResourceRow(r.text || '', r.url || '');
-                }
-            });
-        }
-
-        function populateModalDropdowns() {
-            const roleSelect = document.getElementById('node-role');
-            roleSelect.innerHTML = '';
-            Object.keys(roleColors).forEach(role => {
-                const opt = document.createElement('option');
-                opt.value = role;
-                opt.textContent = role;
-                roleSelect.appendChild(opt);
-            });
-
-            const ptSelect = document.getElementById('node-process-type');
-            ptSelect.innerHTML = '';
-            Object.keys(processTypes).forEach(key => {
-                const pt = processTypes[key];
-                const shapeLabel = pt.shape.charAt(0).toUpperCase() + pt.shape.slice(1);
-                const opt = document.createElement('option');
-                opt.value = key;
-                opt.textContent = pt.label + ' (' + (pt.dashed ? 'Dashed ' : '') + shapeLabel + ')';
-                ptSelect.appendChild(opt);
-            });
-        }
-
-        function openNodeModal(nodeData, isNew = false) {
-            populateModalDropdowns();
-            document.getElementById('modal-title').textContent = isNew ? 'Add New Node' : 'Edit Node';
-            document.getElementById('node-name').value = nodeData.name;
-            document.getElementById('node-role').value = nodeData.role;
-            document.getElementById('node-process-type').value = nodeData.processType || 'process';
-            document.getElementById('node-width-input').placeholder = nodeWidth;
-            document.getElementById('node-height-input').placeholder = nodeHeight;
-            document.getElementById('node-width-input').value = nodeData.width || '';
-            document.getElementById('node-height-input').value = nodeData.height || '';
-            document.getElementById('node-desc').value = nodeData.desc;
-            populateResourceRows(nodeData.resources || []);
-            document.getElementById('delete-node-btn').style.display = isNew ? 'none' : 'block';
-            document.getElementById('node-modal').classList.add('visible');
-        }
-
-        function closeNodeModal() {
-            document.getElementById('node-modal').classList.remove('visible');
-            editingNodeId = null;
-        }
-
-        function saveNodeFromModal() {
-            if (editingNodeId === null) return;
-
-            const node = nodeMap.get(editingNodeId);
-            if (!node) return;
-
-            node.name = document.getElementById('node-name').value || 'Unnamed';
-            node.role = document.getElementById('node-role').value;
-            node.processType = document.getElementById('node-process-type').value || 'process';
-            const widthVal = parseInt(document.getElementById('node-width-input').value);
-            const heightVal = parseInt(document.getElementById('node-height-input').value);
-            node.width = isNaN(widthVal) ? null : widthVal;
-            node.height = isNaN(heightVal) ? null : heightVal;
-            node.desc = document.getElementById('node-desc').value || '';
-            node.resources = Array.from(document.querySelectorAll('.resource-row')).map(row => ({
-                text: row.querySelector('.resource-text').value.trim(),
-                url: row.querySelector('.resource-url').value.trim()
-            })).filter(r => r.text || r.url);
-
-            rebuildMaps();
-            drawNodes();
-            drawLinks();
-            closeNodeModal();
-            rebuildLegend();
-        }
-
-        function deleteCurrentNode() {
-            if (editingNodeId === null) return;
-
-            // Remove all links involving this node
-            links = links.filter(l => l.source !== editingNodeId && l.target !== editingNodeId);
-
-            // Remove the node
-            nodes = nodes.filter(n => n.id !== editingNodeId);
-
-            rebuildMaps();
-            drawNodes();
-            drawLinks();
-            closeNodeModal();
-            clearSelection();
-            closeSidePanel();
-            rebuildLegend();
-        }
-
-        function handleNodeRightClick(event, d) {
-            event.preventDefault();
-            if (!isEditMode) return;
-
-            editingNodeId = d.id;
-            openNodeModal(d, false);
-        }
-
-        function startLinkCreation(nodeId) {
-            linkSourceNode = nodeId;
-            const srcNode = nodeMap.get(nodeId);
-            const srcH = getNodeH(srcNode);
-            tempLinkLine
-                .style('display', 'block')
-                .attr('x1', srcNode.x)
-                .attr('y1', srcNode.y + srcH / 2)
-                .attr('x2', srcNode.x)
-                .attr('y2', srcNode.y + srcH / 2);
-
-            // Highlight source node
-            window.nodeElements.classed('link-source', n => n.id === nodeId);
-        }
-
-        function cancelLinkCreation() {
-            linkSourceNode = null;
-            tempLinkLine.style('display', 'none');
-            window.nodeElements.classed('link-source', false);
-        }
-
-        // ==================== LINK EDITOR FUNCTIONS ====================
-
-        function handleLinkClick(event, d) {
-            event.stopPropagation();
-            if (!isEditMode) return;
-
-            // If creating a link, ignore link clicks
-            if (linkSourceNode) return;
-
-            editingLink = d;
-
-            // Highlight the clicked link
-            window.linkElements.classed('selected-link', l => l === d);
-
-            openLinkEditor(event, d);
-        }
-
-        function openLinkEditor(event, linkData) {
-            const editor = document.getElementById('link-editor');
-            const sourceName = nodeMap.get(linkData.source)?.name || '?';
-            const targetName = nodeMap.get(linkData.target)?.name || '?';
-            document.getElementById('link-editor-info').textContent = sourceName + ' \u2192 ' + targetName;
-
-            // Highlight active mode button
-            const mode = linkData.arrowMode || 'none';
-            editor.querySelectorAll('.arrow-mode-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-mode') === mode);
-            });
-
-            // Position near click
-            const editorWidth = 220;
-            const editorHeight = 100;
-            let x = event.pageX + 10;
-            let y = event.pageY - 20;
-            if (x + editorWidth > window.innerWidth) x = event.pageX - editorWidth - 10;
-            if (y + editorHeight > window.innerHeight) y = window.innerHeight - editorHeight - 10;
-            if (y < 50) y = 50;
-
-            editor.style.left = x + 'px';
-            editor.style.top = y + 'px';
-            editor.style.display = 'block';
-        }
-
-        function setLinkArrowMode(mode) {
-            if (!editingLink) return;
-            editingLink.arrowMode = mode;
-
-            // Update active button
-            document.querySelectorAll('#link-editor .arrow-mode-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-mode') === mode);
-            });
-
-            // Re-render markers
-            applyLinkMarkers(window.linkElements, '');
-        }
-
-        function deleteCurrentLink() {
-            if (!editingLink) return;
-            links = links.filter(l => l !== editingLink);
-            closeLinkEditor();
-            rebuildMaps();
-            drawLinks();
-            drawNodes();
-        }
-
-        function closeLinkEditor() {
-            editingLink = null;
-            document.getElementById('link-editor').style.display = 'none';
-            if (window.linkElements) {
-                window.linkElements.classed('selected-link', false);
-            }
-        }
-
-        function completeLinkCreation(targetId) {
-            if (linkSourceNode === targetId) {
-                cancelLinkCreation();
-                return;
-            }
-
-            // Check if link already exists
-            const exists = links.some(l =>
-                (l.source === linkSourceNode && l.target === targetId) ||
-                (l.source === targetId && l.target === linkSourceNode)
-            );
-
-            if (!exists) {
-                links.push({ source: linkSourceNode, target: targetId, arrowMode: 'forward' });
-                rebuildMaps();
-                drawLinks();
-            }
-
-            cancelLinkCreation();
-        }
-
-        // ==================== LOCALSTORAGE FUNCTIONS ====================
-
-        function saveToLocalStorage(silent = false) {
-            const data = {
-                dataVersion: 2,
-                nodes: nodes,
-                links: links,
-                navLinks: navLinks,
-                annotations: annotations,
-                headerTitle: document.getElementById('main-title').textContent,
-                headerSubtitle: document.getElementById('main-subtitle').textContent,
-                settings: {
-                    nodeWidth,
-                    nodeHeight,
-                    linkOpacity,
-                    isLightMode,
-                    roleColors: { ...roleColors },
-                    processTypes: { ...processTypes },
-                    roleCategoryLabel,
-                    processTypeCategoryLabel,
-                    defaultZoomLevel,
-                    defaultPanX,
-                    defaultPanY
-                }
-            };
-            if (safeSaveToStorage(STORAGE_KEY, data)) {
-                if (!silent) alert(CONFIG.MESSAGES.SAVED);
-            } else {
-                if (!silent) alert('Failed to save data. Please check browser storage settings.');
-            }
-        }
-
-        function loadFromLocalStorage() {
-            const data = safeLoadFromStorage(STORAGE_KEY, null);
-            if (data) {
-                const version = data.dataVersion || 0;
-
-                nodes = data.nodes || [...defaultNodes];
-                links = data.links || [...defaultLinks];
-                navLinks = data.navLinks || [...defaultNavLinks];
-                annotations = data.annotations || [...defaultAnnotations];
-                nextAnnotationId = annotations.reduce((max, a) => Math.max(max, a.id || 0), 0) + 1;
-
-                // Backward compatibility: migrate phase → processType
-                nodes.forEach(n => {
-                    if (!n.processType) {
-                        n.processType = 'process';
-                    }
-                });
-
-                // Backward compatibility: migrate missing arrowMode on links
-                links.forEach(l => {
-                    if (!l.arrowMode) {
-                        l.arrowMode = 'none';
-                    }
-                });
-
-                if (data.settings) {
-                    nodeWidth = data.settings.nodeWidth || 130;
-                    nodeHeight = data.settings.nodeHeight || 40;
-                    linkOpacity = data.settings.linkOpacity || 0.4;
-                    isLightMode = data.settings.isLightMode || false;
-
-                    if (data.settings.roleColors) {
-                        roleColors = data.settings.roleColors;
-                    }
-                    if (data.settings.processTypes) {
-                        processTypes = data.settings.processTypes;
-                    }
-                    if (data.settings.roleCategoryLabel) {
-                        roleCategoryLabel = data.settings.roleCategoryLabel;
-                    }
-                    if (data.settings.processTypeCategoryLabel) {
-                        processTypeCategoryLabel = data.settings.processTypeCategoryLabel;
-                    }
-                    if (data.settings.defaultZoomLevel) {
-                        defaultZoomLevel = data.settings.defaultZoomLevel;
-                    }
-                    if (data.settings.defaultPanX != null) {
-                        defaultPanX = data.settings.defaultPanX;
-                    }
-                    if (data.settings.defaultPanY != null) {
-                        defaultPanY = data.settings.defaultPanY;
-                    }
-                }
-
-                if (data.headerTitle) {
-                    document.getElementById('main-title').textContent = data.headerTitle;
-                }
-                if (data.headerSubtitle) {
-                    document.getElementById('main-subtitle').textContent = data.headerSubtitle;
-                }
-
-                rebuildMaps();
-                initVisualization();
-                rebuildLegend();
-                rebuildNavLinks();
-                applySettings();
-                console.log(CONFIG.MESSAGES.LOADED);
-                return true;
-            }
-            return false;
-        }
-
-        function clearLocalStorage() {
-            if (confirm('This will delete all saved data. Are you sure?')) {
-                localStorage.removeItem(STORAGE_KEY);
-                nodes = JSON.parse(JSON.stringify(defaultNodes));
-                links = JSON.parse(JSON.stringify(defaultLinks));
-                navLinks = JSON.parse(JSON.stringify(defaultNavLinks));
-                annotations = JSON.parse(JSON.stringify(defaultAnnotations));
-                nextAnnotationId = 1;
-                roleCategoryLabel = 'Responsibility';
-                processTypeCategoryLabel = 'Process Types';
-                document.getElementById('main-title').textContent = 'Plandala';
-                document.getElementById('main-subtitle').textContent = 'Workflow Visualization';
-                rebuildMaps();
-                initVisualization();
-                rebuildLegend();
-                rebuildNavLinks();
-                alert(CONFIG.MESSAGES.RESET);
-            }
-        }
-
-        function applySettings() {
-            document.getElementById('node-width').value = nodeWidth;
-            document.getElementById('node-height').value = nodeHeight;
-            document.getElementById('link-opacity').value = linkOpacity;
-
-            const checkbox = document.getElementById('theme-checkbox');
-            if (isLightMode) {
-                document.body.classList.add('light-mode');
-                checkbox.checked = false;
-            } else {
-                document.body.classList.remove('light-mode');
-                checkbox.checked = true;
-            }
-
-            // Legend is now rebuilt dynamically via rebuildLegend()
-        }
-        // EDIT-ONLY-END
+        
 
         // ==================== LEGEND AND FILTERING ====================
 
@@ -5303,9 +4660,14 @@
         }
 
         function toggleRoleFilter(role) {
-            // Clear any process type / resource filter first
+            // Clear any process type / resource / search filter first
             selectedProcessType = null;
             selectedResourceFilter = false;
+            searchQuery = '';
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) { searchInput.value = ''; }
+            const searchClear = document.getElementById('search-clear');
+            if (searchClear) { searchClear.style.display = 'none'; }
 
             if (selectedRole === role) {
                 selectedRole = null;
@@ -5334,9 +4696,14 @@
         }
 
         function toggleProcessTypeFilter(pt) {
-            // Clear any role / resource filter first
+            // Clear any role / resource / search filter first
             selectedRole = null;
             selectedResourceFilter = false;
+            searchQuery = '';
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) { searchInput.value = ''; }
+            const searchClear = document.getElementById('search-clear');
+            if (searchClear) { searchClear.style.display = 'none'; }
 
             if (selectedProcessType === pt) {
                 selectedProcessType = null;
@@ -5367,9 +4734,14 @@
         }
 
         function toggleResourceFilter() {
-            // Clear any role/process type filter first
+            // Clear any role/process type/search filter first
             selectedRole = null;
             selectedProcessType = null;
+            searchQuery = '';
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) { searchInput.value = ''; }
+            const searchClear = document.getElementById('search-clear');
+            if (searchClear) { searchClear.style.display = 'none'; }
 
             if (selectedResourceFilter) {
                 selectedResourceFilter = false;
@@ -5402,7 +4774,84 @@
             selectedRole = null;
             selectedProcessType = null;
             selectedResourceFilter = false;
+            searchQuery = '';
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) searchInput.value = '';
+            const searchClear = document.getElementById('search-clear');
+            if (searchClear) searchClear.style.display = 'none';
             clearLegendHighlights();
+        }
+
+        // ==================== SEARCH FILTER ====================
+
+        function applySearchFilter(query) {
+            searchQuery = query;
+            const searchClear = document.getElementById('search-clear');
+            if (searchClear) searchClear.style.display = query ? 'block' : 'none';
+
+            if (!query) {
+                // Clear search filtering
+                window.nodeElements.classed('role-filtered', false);
+                window.linkElements.attr('opacity', linkOpacity);
+                return;
+            }
+
+            // Clear legend filters (mutual exclusivity)
+            selectedRole = null;
+            selectedProcessType = null;
+            selectedResourceFilter = false;
+            document.querySelectorAll('.legend-item').forEach(item => {
+                item.classList.remove('active', 'dimmed');
+            });
+
+            const lowerQuery = query.toLowerCase();
+
+            // Find matching node IDs
+            const matchingIds = new Set();
+            nodes.forEach(node => {
+                const nameMatch = node.name && node.name.toLowerCase().includes(lowerQuery);
+                const descMatch = node.desc && node.desc.toLowerCase().includes(lowerQuery);
+                let resourceMatch = false;
+                if (node.resources) {
+                    resourceMatch = node.resources.some(r =>
+                        (r.text && r.text.toLowerCase().includes(lowerQuery)) ||
+                        (r.url && r.url.toLowerCase().includes(lowerQuery))
+                    );
+                }
+                if (nameMatch || descMatch || resourceMatch) {
+                    matchingIds.add(node.id);
+                }
+            });
+
+            // Apply filtering
+            window.nodeElements.classed('role-filtered', d => !matchingIds.has(d.id));
+            window.linkElements.attr('opacity', d => {
+                return matchingIds.has(d.source) || matchingIds.has(d.target) ? 0.8 : 0.1;
+            });
+        }
+
+        function setupSearch() {
+            const searchInput = document.getElementById('search-input');
+            const searchClear = document.getElementById('search-clear');
+            if (!searchInput) return;
+
+            searchInput.addEventListener('input', function() {
+                applySearchFilter(this.value.trim());
+            });
+
+            searchClear.addEventListener('click', function() {
+                searchInput.value = '';
+                applySearchFilter('');
+                searchInput.focus();
+            });
+
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    searchInput.value = '';
+                    applySearchFilter('');
+                    searchInput.blur();
+                }
+            });
         }
 
         // ==================== SIDE PANEL ====================
@@ -5544,7 +4993,7 @@
                 return;
             }
 
-            if (isDragMode) return;
+            if (currentDrawTool === 'drag') return;
 
             if (selectedNode === d.id) {
                 clearSelection();
@@ -5579,7 +5028,7 @@
         const tooltip = d3.select('#tooltip');
 
         function handleNodeHover(event, d) {
-            if (isDragMode || isEditMode) return;
+            if (currentDrawTool === 'drag' || isEditMode) return;
 
             tooltip.select('h4').text(d.name);
             tooltip.select('p').text(d.desc);
@@ -5599,24 +5048,8 @@
 
         // ==================== MODE TOGGLES ====================
 
-        function toggleDragMode() {
-            isDragMode = !isDragMode;
-            const btn = document.getElementById('drag-btn');
-
-            if (isDragMode) {
-                btn.textContent = 'Lock';
-                btn.classList.add('active');
-                document.getElementById('canvas').style.cursor = 'grab';
-                if (isEditMode) toggleEditMode();
-            } else {
-                btn.textContent = 'Drag';
-                btn.classList.remove('active');
-                document.getElementById('canvas').style.cursor = 'default';
-            }
-        }
-
         function updateMarkerColors() {
-            const color = isLightMode ? '#4b5563' : linkColor;
+            const color = getLinkDisplayColor();
             const highlightColor = isLightMode ? '#1e293b' : '#94a3b8';
             defs.select('#arrow-forward path').attr('fill', color);
             defs.select('#arrow-reverse path').attr('fill', color);
@@ -5639,211 +5072,28 @@
                 document.body.classList.remove('light-mode');
             }
             updateMarkerColors();
-        }
-
-        // EDIT-ONLY-START
-        // ==================== SETTINGS ====================
-
-        function toggleSettings() {
-            const panel = document.getElementById('settings-panel');
-            panel.classList.toggle('open');
-            if (panel.classList.contains('open')) {
-                document.getElementById('role-category-label-input').value = roleCategoryLabel;
-                document.getElementById('process-type-category-label-input').value = processTypeCategoryLabel;
-                populateRoleColorSettings();
-                populateProcessTypeSettings();
-            }
-        }
-
-        function updateRoleCategoryLabel(value) {
-            roleCategoryLabel = value;
-            rebuildLegend();
-        }
-
-        function updateProcessTypeCategoryLabel(value) {
-            processTypeCategoryLabel = value;
-            rebuildLegend();
-        }
-
-        function populateRoleColorSettings() {
-            const container = document.getElementById('role-color-settings');
-            container.innerHTML = '';
-            Object.keys(roleColors).forEach(role => {
-                const div = document.createElement('div');
-                div.className = 'setting-item';
-                div.style.display = 'flex';
-                div.style.alignItems = 'center';
-                div.style.gap = '8px';
-
-                const label = document.createElement('label');
-                label.textContent = role;
-                label.style.flex = '1';
-                label.style.marginBottom = '0';
-                div.appendChild(label);
-
-                const colorInput = document.createElement('input');
-                colorInput.type = 'color';
-                colorInput.value = roleColors[role];
-                colorInput.style.width = '40px';
-                colorInput.style.flex = '0 0 40px';
-                colorInput.addEventListener('change', function() {
-                    updateRoleColor(role, this.value);
-                });
-                div.appendChild(colorInput);
-
-                const deleteBtn = document.createElement('button');
-                deleteBtn.textContent = '\u00d7';
-                deleteBtn.style.cssText = 'flex:0 0 24px;width:24px;height:24px;padding:0;background:rgba(220,38,38,0.3);color:#f87171;border:1px solid rgba(220,38,38,0.4);border-radius:4px;cursor:pointer;font-size:0.9rem;line-height:1;';
-                deleteBtn.addEventListener('click', function() {
-                    deleteRole(role);
-                });
-                div.appendChild(deleteBtn);
-
-                container.appendChild(div);
-            });
-        }
-
-        function populateProcessTypeSettings() {
-            const container = document.getElementById('process-type-settings');
-            container.innerHTML = '';
-            Object.keys(processTypes).forEach(key => {
-                const pt = processTypes[key];
-                const div = document.createElement('div');
-                div.className = 'setting-item';
-                div.style.display = 'flex';
-                div.style.alignItems = 'center';
-                div.style.gap = '8px';
-
-                const label = document.createElement('label');
-                const shapeInfo = (pt.dashed ? 'Dashed ' : '') + pt.shape.charAt(0).toUpperCase() + pt.shape.slice(1);
-                label.textContent = pt.label + ' (' + shapeInfo + ')';
-                label.style.flex = '1';
-                label.style.marginBottom = '0';
-                div.appendChild(label);
-
-                const deleteBtn = document.createElement('button');
-                deleteBtn.textContent = '\u00d7';
-                deleteBtn.style.cssText = 'flex:0 0 24px;width:24px;height:24px;padding:0;background:rgba(220,38,38,0.3);color:#f87171;border:1px solid rgba(220,38,38,0.4);border-radius:4px;cursor:pointer;font-size:0.9rem;line-height:1;';
-                deleteBtn.addEventListener('click', function() {
-                    deleteProcessType(key);
-                });
-                div.appendChild(deleteBtn);
-
-                container.appendChild(div);
-            });
-        }
-
-        function slugify(text) {
-            return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-        }
-
-        function addNewRole() {
-            const name = prompt('Enter new role name:');
-            if (!name || !name.trim()) return;
-            const trimmed = name.trim();
-            if (roleColors[trimmed]) {
-                alert('A role with that name already exists.');
-                return;
-            }
-            // Generate random color
-            const randomColor = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
-            roleColors[trimmed] = randomColor;
-            rebuildLegend();
-            populateRoleColorSettings();
-        }
-
-        function deleteRole(role) {
-            if (!confirm('Delete role "' + role + '"? Nodes using it will show a fallback gray color.')) return;
-            delete roleColors[role];
-            rebuildLegend();
-            populateRoleColorSettings();
-            // Re-render nodes so orphans show fallback color
-            if (window.nodeElements) {
-                window.nodeElements.selectAll('.node-shape')
-                    .attr('fill', d => (roleColors[d.role] || '#64748b') + '33')
-                    .attr('stroke', d => roleColors[d.role] || '#64748b');
-            }
-        }
-
-        function addProcessType() {
-            const label = prompt('Enter process type label:');
-            if (!label || !label.trim()) return;
-            const trimmedLabel = label.trim();
-
-            const shape = prompt('Enter shape (rect, circle, triangle, hexagon, diamond):', 'rect');
-            if (!shape) return;
-            const validShapes = ['rect', 'circle', 'triangle', 'hexagon', 'diamond'];
-            if (!validShapes.includes(shape.trim().toLowerCase())) {
-                alert('Invalid shape. Choose from: ' + validShapes.join(', '));
-                return;
-            }
-
-            const dashedInput = prompt('Dashed stroke? (yes/no):', 'no');
-            const dashed = dashedInput && dashedInput.trim().toLowerCase() === 'yes';
-
-            const key = slugify(trimmedLabel);
-            if (!key) {
-                alert('Could not generate a valid key from that label.');
-                return;
-            }
-            if (processTypes[key]) {
-                alert('A process type with that key already exists.');
-                return;
-            }
-
-            processTypes[key] = { label: trimmedLabel, shape: shape.trim().toLowerCase(), dashed: dashed };
-            rebuildLegend();
-            populateProcessTypeSettings();
-        }
-
-        function deleteProcessType(key) {
-            const pt = processTypes[key];
-            if (!confirm('Delete process type "' + pt.label + '"? Nodes using it will fall back to rectangle.')) return;
-            delete processTypes[key];
-            rebuildLegend();
-            populateProcessTypeSettings();
-            // Re-render nodes so orphans fall back to rect
-            drawNodes();
             drawLinks();
         }
 
-        function updateRoleColor(role, color) {
-            roleColors[role] = color;
-            rebuildLegend();
+        function setLinkWidthCSSProps(w) {
+            document.documentElement.style.setProperty('--link-width', w);
+            document.documentElement.style.setProperty('--link-width-highlight', w + 1);
+            document.documentElement.style.setProperty('--link-width-hover', w + 2);
+        }
 
-            if (window.nodeElements) {
-                window.nodeElements.selectAll('.node-shape')
-                    .attr('fill', d => (roleColors[d.role] || '#64748b') + '33')
-                    .attr('stroke', d => roleColors[d.role] || '#64748b');
+        function getLinkDisplayColor() {
+            if (!isLightMode) {
+                // Lighten the user's chosen color for dark backgrounds
+                const r = parseInt(linkColor.slice(1,3), 16);
+                const g = parseInt(linkColor.slice(3,5), 16);
+                const b = parseInt(linkColor.slice(5,7), 16);
+                const lighten = (c) => Math.round(c + (255 - c) * 0.4);
+                return `rgb(${lighten(r)}, ${lighten(g)}, ${lighten(b)})`;
             }
+            return linkColor;
         }
 
-        function updateNodeWidth(value) {
-            nodeWidth = parseInt(value);
-            drawNodes();
-            drawLinks();
-        }
-
-        function updateNodeHeight(value) {
-            nodeHeight = parseInt(value);
-            drawNodes();
-            drawLinks();
-        }
-
-        function updateLinkOpacity(value) {
-            linkOpacity = parseFloat(value);
-            if (window.linkElements) {
-                window.linkElements.attr('opacity', linkOpacity);
-            }
-        }
-
-        function setCurrentViewAsDefault() {
-            const transform = d3.zoomTransform(svg.node());
-            defaultZoomLevel = transform.k;
-            defaultPanX = transform.x;
-            defaultPanY = transform.y;
-        }
-        // EDIT-ONLY-END
+        
 
         function clearSelection() {
             selectedNode = null;
@@ -5855,372 +5105,7 @@
             }
         }
 
-        // EDIT-ONLY-START
-        // ==================== EXPORT ====================
-
-        function collectCurrentState() {
-            return {
-                headerTitle: document.getElementById('main-title').textContent,
-                headerSubtitle: document.getElementById('main-subtitle').textContent,
-                nodeWidth,
-                nodeHeight,
-                linkOpacity,
-                isLightMode,
-                roleColors: { ...roleColors },
-                processTypes: { ...processTypes },
-                roleCategoryLabel,
-                processTypeCategoryLabel,
-                defaultZoomLevel,
-                defaultPanX,
-                defaultPanY,
-                nodes: nodes.map(n => ({
-                    id: n.id, name: n.name, role: n.role,
-                    processType: n.processType || 'process', x: n.x, y: n.y, desc: n.desc,
-                    resources: n.resources || [],
-                    width: n.width || null,
-                    height: n.height || null
-                })),
-                links: links.map(l => ({ source: l.source, target: l.target, arrowMode: l.arrowMode || 'none' })),
-                navLinks: navLinks.map(nl => ({ label: nl.label, url: nl.url })),
-                annotations: annotations.map(a => ({ ...a }))
-            };
-        }
-
-        async function getExportHTML() {
-            const state = collectCurrentState();
-            let html;
-
-            // Try fetch first (works when served from a web server)
-            try {
-                const response = await fetch(window.location.href);
-                if (response.ok) {
-                    html = await response.text();
-                }
-            } catch (e) {
-                console.warn('Fetch failed, falling back to DOM export:', e);
-            }
-
-            // Fallback: get HTML from DOM (works with file:// protocol)
-            if (!html) {
-                const canvas = document.getElementById('canvas');
-                const savedContent = canvas.innerHTML;
-                canvas.innerHTML = '';
-
-                // Temporarily reset UI state so exported file opens clean
-                const settingsPanel = document.getElementById('settings-panel');
-                const wasSettingsOpen = settingsPanel && settingsPanel.classList.contains('open');
-                if (wasSettingsOpen) settingsPanel.classList.remove('open');
-
-                html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-
-                if (wasSettingsOpen) settingsPanel.classList.add('open');
-                canvas.innerHTML = savedContent;
-            }
-
-            // Replace state markers
-            html = html.replace(/const defaultNodes = \[[\s\S]*?\];/,
-                `const defaultNodes = ${JSON.stringify(state.nodes, null, 4)};`);
-            html = html.replace(/const defaultLinks = \[[\s\S]*?\];/,
-                `const defaultLinks = ${JSON.stringify(state.links, null, 4)};`);
-            html = html.replace(/let roleColors = \{[\s\S]*?\};/,
-                `let roleColors = ${JSON.stringify(state.roleColors, null, 4)};`);
-            html = html.replace(/let processTypes = \{[\s\S]*?\};/,
-                `let processTypes = ${JSON.stringify(state.processTypes, null, 4)};`);
-            html = html.replace(/let roleCategoryLabel = '[^']*';/,
-                `let roleCategoryLabel = '${state.roleCategoryLabel.replace(/'/g, "\\'")}';`);
-            html = html.replace(/let processTypeCategoryLabel = '[^']*';/,
-                `let processTypeCategoryLabel = '${state.processTypeCategoryLabel.replace(/'/g, "\\'")}';`);
-            html = html.replace(/const defaultNavLinks = \[[\s\S]*?\];/,
-                `const defaultNavLinks = ${JSON.stringify(state.navLinks, null, 4)};`);
-            html = html.replace(/const defaultAnnotations = \[[\s\S]*?\];/,
-                `const defaultAnnotations = ${JSON.stringify(state.annotations, null, 4)};`);
-            html = html.replace(/let defaultZoomLevel = [\d.]+;/,
-                `let defaultZoomLevel = ${state.defaultZoomLevel};`);
-            html = html.replace(/let defaultPanX = -?[\d.]+;/,
-                `let defaultPanX = ${state.defaultPanX};`);
-            html = html.replace(/let defaultPanY = -?[\d.]+;/,
-                `let defaultPanY = ${state.defaultPanY};`);
-
-            // Replace header title and subtitle in exported HTML (with proper escaping)
-            if (state.headerTitle) {
-                html = html.replace(/(<h1 id="main-title"[^>]*>)([\s\S]*?)(<\/h1>)/,
-                    `$1${escapeHtml(state.headerTitle)}$3`);
-            }
-            if (state.headerSubtitle) {
-                html = html.replace(/(<span class="subtitle" id="main-subtitle"[^>]*>)([\s\S]*?)(<\/span>)/,
-                    `$1${escapeHtml(state.headerSubtitle)}$3`);
-            }
-
-            return { html, state };
-        }
-
-        function makeExportFilename(state, suffix) {
-            const title = (state.headerTitle || 'workflow').trim();
-            const subtitle = (state.headerSubtitle || '').trim();
-            const nameParts = [title, subtitle].filter(Boolean).join('-');
-            let filename = nameParts.replace(/\s+/g, '-').replace(/[^a-zA-Z0-9\-]/g, '');
-            if (filename.length > 100) {
-                filename = filename.substring(0, 100);
-            }
-            return filename + (suffix || '') + '.html';
-        }
-
-        function downloadHTML(html, filename) {
-            const blob = new Blob([html], { type: 'text/html' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            a.click();
-            URL.revokeObjectURL(url);
-        }
-
-        async function exportAsHTML() {
-            try {
-                const { html, state } = await getExportHTML();
-                const filename = makeExportFilename(state);
-                downloadHTML(html, filename);
-                console.log('Exported:', filename);
-            } catch (error) {
-                console.error('Export failed:', error);
-                alert('Export failed: ' + error.message);
-            }
-        }
-
-        async function exportStrippedHTML() {
-            try {
-                let { html, state } = await getExportHTML();
-
-                // Strip all edit-only code between markers
-                html = html.replace(/<!-- EDIT-ONLY-START -->[\s\S]*?<!-- EDIT-ONLY-END -->/g, '');
-                html = html.replace(/\/\* EDIT-ONLY-START \*\/[\s\S]*?\/\* EDIT-ONLY-END \*\//g, '');
-                html = html.replace(/\/\/ EDIT-ONLY-START[\s\S]*?\/\/ EDIT-ONLY-END/g, '');
-
-                // Clean up excessive blank lines left by removal
-                html = html.replace(/\n{3,}/g, '\n\n');
-
-                const filename = makeExportFilename(state, '-viewer');
-                downloadHTML(html, filename);
-                console.log('Published viewer:', filename);
-            } catch (error) {
-                console.error('Publish failed:', error);
-                alert('Publish failed: ' + error.message);
-            }
-        }
-
-        // ==================== JSON IMPORT/EXPORT ====================
-
-        function exportAsJSON() {
-            try {
-                const state = collectCurrentState();
-                const exportData = {
-                    appName: 'Plandala',
-                    dataVersion: 2,
-                    headerTitle: state.headerTitle,
-                    headerSubtitle: state.headerSubtitle,
-                    roleCategoryLabel: state.roleCategoryLabel,
-                    processTypeCategoryLabel: state.processTypeCategoryLabel,
-                    settings: {
-                        nodeWidth: state.nodeWidth,
-                        nodeHeight: state.nodeHeight,
-                        linkOpacity: state.linkOpacity,
-                        isLightMode: state.isLightMode,
-                        defaultZoomLevel: state.defaultZoomLevel,
-                        defaultPanX: state.defaultPanX,
-                        defaultPanY: state.defaultPanY
-                    },
-                    roleColors: state.roleColors,
-                    processTypes: state.processTypes,
-                    nodes: state.nodes,
-                    links: state.links,
-                    navLinks: state.navLinks,
-                    annotations: state.annotations
-                };
-
-                const json = JSON.stringify(exportData, null, 2);
-                const title = (state.headerTitle || 'workflow').trim();
-                const subtitle = (state.headerSubtitle || '').trim();
-                const nameParts = [title, subtitle].filter(Boolean).join('-');
-                let filename = nameParts.replace(/\s+/g, '-').replace(/[^a-zA-Z0-9\-]/g, '');
-                if (filename.length > 100) filename = filename.substring(0, 100);
-                filename += '.json';
-
-                const blob = new Blob([json], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = filename;
-                a.click();
-                URL.revokeObjectURL(url);
-                console.log('Exported JSON:', filename);
-            } catch (error) {
-                console.error('JSON export failed:', error);
-                alert('JSON export failed: ' + error.message);
-            }
-        }
-
-        function validateJsonImport(data) {
-            const errors = [];
-
-            if (!['Plandala', 'Planopoly'].includes(data.appName)) {
-                errors.push('This file is not a Plandala export (missing or wrong appName).');
-                return errors;
-            }
-
-            if (data.dataVersion && data.dataVersion > 2) {
-                errors.push('This file was exported from a newer version of Plandala (dataVersion ' + data.dataVersion + '). Please upgrade to the latest version.');
-                return errors;
-            }
-
-            if (!Array.isArray(data.nodes)) {
-                errors.push('Missing or invalid nodes array.');
-                return errors;
-            }
-
-            const requiredNodeFields = ['id', 'name', 'x', 'y'];
-            for (let i = 0; i < data.nodes.length; i++) {
-                const node = data.nodes[i];
-                for (const field of requiredNodeFields) {
-                    if (node[field] === undefined || node[field] === null) {
-                        errors.push('Node at index ' + i + ' is missing required field: ' + field);
-                    }
-                }
-            }
-
-            const nodeIds = new Set();
-            for (const node of data.nodes) {
-                if (node.id !== undefined) {
-                    if (nodeIds.has(node.id)) {
-                        errors.push('Duplicate node ID: ' + node.id);
-                    }
-                    nodeIds.add(node.id);
-                }
-            }
-
-            if (data.links && Array.isArray(data.links)) {
-                for (let i = 0; i < data.links.length; i++) {
-                    const link = data.links[i];
-                    if (!nodeIds.has(link.source)) {
-                        errors.push('Link at index ' + i + ' references unknown source node: ' + link.source);
-                    }
-                    if (!nodeIds.has(link.target)) {
-                        errors.push('Link at index ' + i + ' references unknown target node: ' + link.target);
-                    }
-                }
-            }
-
-            return errors;
-        }
-
-        function importFromJSON() {
-            const input = document.createElement('input');
-            input.type = 'file';
-            input.accept = '.json';
-            input.style.display = 'none';
-
-            input.onchange = function(e) {
-                const file = e.target.files[0];
-                if (!file) return;
-
-                const reader = new FileReader();
-                reader.onload = function(ev) {
-                    let data;
-                    try {
-                        data = JSON.parse(ev.target.result);
-                    } catch (parseError) {
-                        alert('Invalid JSON file. Could not parse the file contents.');
-                        return;
-                    }
-
-                    const errors = validateJsonImport(data);
-                    if (errors.length > 0) {
-                        alert('Import validation failed:\n\n' + errors.join('\n'));
-                        return;
-                    }
-
-                    const nodeCount = data.nodes ? data.nodes.length : 0;
-                    const linkCount = data.links ? data.links.length : 0;
-                    if (!confirm('Import ' + nodeCount + ' nodes and ' + linkCount + ' links from "' + (data.headerTitle || 'Untitled') + '"?\n\nThis will replace all current data.')) {
-                        return;
-                    }
-
-                    applyImportedData(data);
-                };
-                reader.readAsText(file);
-            };
-
-            document.body.appendChild(input);
-            input.click();
-            document.body.removeChild(input);
-        }
-
-        function applyImportedData(data) {
-            // Apply nodes and links
-            nodes = data.nodes || [];
-            links = (data.links || []).map(l => ({
-                source: l.source,
-                target: l.target,
-                arrowMode: l.arrowMode || 'none'
-            }));
-            navLinks = data.navLinks || [];
-            annotations = data.annotations || [];
-            nextAnnotationId = annotations.reduce((max, a) => Math.max(max, a.id || 0), 0) + 1;
-
-            // Apply backward compatibility for nodes
-            nodes.forEach(n => {
-                if (!n.processType) n.processType = 'process';
-                if (!n.resources) n.resources = [];
-            });
-
-            // Apply role colors and process types
-            if (data.roleColors && typeof data.roleColors === 'object') {
-                roleColors = data.roleColors;
-            }
-            if (data.processTypes && typeof data.processTypes === 'object') {
-                processTypes = data.processTypes;
-            }
-
-            // Apply settings
-            if (data.settings) {
-                nodeWidth = data.settings.nodeWidth || 130;
-                nodeHeight = data.settings.nodeHeight || 40;
-                linkOpacity = data.settings.linkOpacity || 0.4;
-                isLightMode = data.settings.isLightMode || false;
-                defaultZoomLevel = data.settings.defaultZoomLevel || 0.8;
-                if (data.settings.defaultPanX != null) defaultPanX = data.settings.defaultPanX;
-                if (data.settings.defaultPanY != null) defaultPanY = data.settings.defaultPanY;
-            }
-
-            // Apply category labels
-            if (data.roleCategoryLabel) {
-                roleCategoryLabel = data.roleCategoryLabel;
-            }
-            if (data.processTypeCategoryLabel) {
-                processTypeCategoryLabel = data.processTypeCategoryLabel;
-            }
-
-            // Apply header
-            if (data.headerTitle) {
-                document.getElementById('main-title').textContent = data.headerTitle;
-            }
-            if (data.headerSubtitle) {
-                document.getElementById('main-subtitle').textContent = data.headerSubtitle;
-            }
-
-            // Re-render
-            rebuildMaps();
-            initVisualization();
-            rebuildLegend();
-            rebuildNavLinks();
-            applySettings();
-            updateMarkerColors();
-
-            // Auto-save to localStorage
-            saveToLocalStorage(true);
-
-            alert('Import successful! Loaded ' + nodes.length + ' nodes and ' + links.length + ' links.');
-        }
-        // EDIT-ONLY-END
+        
 
         // ==================== NAV LINKS ====================
 
@@ -6277,58 +5162,11 @@
             }
         }
 
-        // EDIT-ONLY-START
-        function addNavLink() {
-            const label = prompt('Link label:');
-            if (!label || !label.trim()) return;
-            const url = prompt('Link URL:');
-            if (!url || !url.trim()) return;
-            navLinks.push({ label: label.trim(), url: url.trim() });
-            rebuildNavLinks();
-        }
-
-        function editNavLink(index) {
-            const nl = navLinks[index];
-            if (!nl) return;
-            const label = prompt('Edit label:', nl.label);
-            if (label === null) return;
-            const url = prompt('Edit URL:', nl.url);
-            if (url === null) return;
-            nl.label = label.trim() || nl.label;
-            nl.url = url.trim() || nl.url;
-            rebuildNavLinks();
-        }
-
-        function deleteNavLink(index) {
-            navLinks.splice(index, 1);
-            rebuildNavLinks();
-        }
-        // EDIT-ONLY-END
+        
 
         // ==================== ANNOTATIONS ====================
 
-        // EDIT-ONLY-START
-        function setDrawTool(tool) {
-            currentDrawTool = tool;
-            document.querySelectorAll('#draw-toolbar .draw-tool').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-tool') === tool);
-            });
-            // When switching away from select, deselect
-            if (tool !== 'select') {
-                deselectAnnotation();
-            }
-            // Disable zoom pan when using draw tools (except 'none' and 'select')
-            if (tool !== 'none' && tool !== 'select') {
-                svg.on('.zoom', null);
-                svg.style('cursor', 'crosshair');
-            } else {
-                svg.call(zoom);
-                svg.on('dblclick.zoom', null);
-                svg.style('cursor', tool === 'select' ? 'default' : null);
-            }
-        }
-        // EDIT-ONLY-END
-
+        
 
         function drawAnnotations() {
             const layer = g.select('.annotation-layer');
@@ -6343,10 +5181,40 @@
                 .attr('class', 'annotation');
 
             const merged = enter.merge(groups);
+            merged.attr('class', d => 'annotation' + (currentDrawTool === 'select' ? ' selectable' : ''));
 
             merged.each(function(d) {
                 const group = d3.select(this);
                 group.selectAll('*').remove();
+
+                // Add invisible hit target for easier selection of thin elements
+                if (currentDrawTool === 'select') {
+                    switch(d.type) {
+                        case 'line':
+                            group.append('line')
+                                .attr('x1', d.x).attr('y1', d.y)
+                                .attr('x2', d.x2).attr('y2', d.y2)
+                                .attr('stroke', 'transparent')
+                                .attr('stroke-width', 12);
+                            break;
+                        case 'rect':
+                            group.append('rect')
+                                .attr('x', d.x).attr('y', d.y)
+                                .attr('width', d.width).attr('height', d.height)
+                                .attr('fill', 'none')
+                                .attr('stroke', 'transparent')
+                                .attr('stroke-width', 12);
+                            break;
+                        case 'circle':
+                            group.append('circle')
+                                .attr('cx', d.x).attr('cy', d.y)
+                                .attr('r', d.radius)
+                                .attr('fill', 'none')
+                                .attr('stroke', 'transparent')
+                                .attr('stroke-width', 12);
+                            break;
+                    }
+                }
 
                 const dashArray = d.dashed ? '8,4' : null;
 
@@ -6461,282 +5329,7 @@
             });
         }
 
-        // EDIT-ONLY-START
-        function addResizeHandle(group, annotation, hx, hy, handleType) {
-            const handle = group.append('rect')
-                .attr('x', hx - 4).attr('y', hy - 4)
-                .attr('width', 8).attr('height', 8)
-                .attr('class', 'annotation-handle')
-                .attr('data-handle', handleType);
-
-            const drag = d3.drag()
-                .on('start', function(event) {
-                    event.sourceEvent.stopPropagation();
-                })
-                .on('drag', function(event) {
-                    const dx = event.dx;
-                    const dy = event.dy;
-
-                    if (annotation.type === 'rect') {
-                        if (handleType === 'se') {
-                            annotation.width = Math.max(10, annotation.width + dx);
-                            annotation.height = Math.max(10, annotation.height + dy);
-                        } else if (handleType === 'ne') {
-                            annotation.width = Math.max(10, annotation.width + dx);
-                            annotation.y += dy;
-                            annotation.height = Math.max(10, annotation.height - dy);
-                        } else if (handleType === 'sw') {
-                            annotation.x += dx;
-                            annotation.width = Math.max(10, annotation.width - dx);
-                            annotation.height = Math.max(10, annotation.height + dy);
-                        } else if (handleType === 'nw') {
-                            annotation.x += dx;
-                            annotation.y += dy;
-                            annotation.width = Math.max(10, annotation.width - dx);
-                            annotation.height = Math.max(10, annotation.height - dy);
-                        }
-                    } else if (annotation.type === 'circle' && handleType === 'radius') {
-                        const newR = Math.sqrt(Math.pow(hx + dx - annotation.x, 2) + Math.pow(hy + dy - annotation.y, 2));
-                        annotation.radius = Math.max(5, newR);
-                    } else if (annotation.type === 'line') {
-                        if (handleType === 'start') {
-                            annotation.x += dx;
-                            annotation.y += dy;
-                        } else {
-                            annotation.x2 += dx;
-                            annotation.y2 += dy;
-                        }
-                    }
-
-                    drawAnnotations();
-                });
-
-            handle.call(drag);
-        }
-
-        function selectAnnotation(id) {
-            selectedAnnotation = id;
-            drawAnnotations();
-        }
-
-        function deselectAnnotation() {
-            selectedAnnotation = null;
-            drawAnnotations();
-        }
-
-        function handleDrawMouseDown(x, y, event) {
-            const color = document.getElementById('draw-color').value;
-            const dashed = document.getElementById('draw-dashed').checked;
-            const strokeWidth = parseInt(document.getElementById('draw-stroke-width').value) || 2;
-
-            if (currentDrawTool === 'text') {
-                const text = prompt('Enter text:');
-                if (!text) return;
-                const fontSize = parseInt(prompt('Font size (default 14):', '14')) || 14;
-                annotations.push({
-                    id: nextAnnotationId++,
-                    type: 'text',
-                    x, y,
-                    text,
-                    fontSize,
-                    stroke: color,
-                    strokeWidth: 1,
-                    fill: 'none',
-                    dashed: false,
-                    opacity: 1
-                });
-                drawAnnotations();
-                return;
-            }
-
-            // Start drag-create — no fill, just stroked outlines
-            const baseAnnotation = {
-                id: nextAnnotationId++,
-                stroke: color,
-                strokeWidth,
-                fill: 'none',
-                dashed,
-                opacity: 1
-            };
-
-            if (currentDrawTool === 'line') {
-                drawingAnnotation = { ...baseAnnotation, type: 'line', x, y, x2: x, y2: y };
-            } else if (currentDrawTool === 'rect') {
-                drawingAnnotation = { ...baseAnnotation, type: 'rect', x, y, width: 0, height: 0, _startX: x, _startY: y };
-            } else if (currentDrawTool === 'circle') {
-                drawingAnnotation = { ...baseAnnotation, type: 'circle', x, y, radius: 0 };
-            }
-
-            if (drawingAnnotation) {
-                annotations.push(drawingAnnotation);
-                drawAnnotations();
-            }
-        }
-
-        function handleDrawMouseMove(x, y) {
-            if (!drawingAnnotation) return;
-
-            if (drawingAnnotation.type === 'line') {
-                drawingAnnotation.x2 = x;
-                drawingAnnotation.y2 = y;
-            } else if (drawingAnnotation.type === 'rect') {
-                const sx = drawingAnnotation._startX;
-                const sy = drawingAnnotation._startY;
-                drawingAnnotation.x = Math.min(sx, x);
-                drawingAnnotation.y = Math.min(sy, y);
-                drawingAnnotation.width = Math.abs(x - sx);
-                drawingAnnotation.height = Math.abs(y - sy);
-            } else if (drawingAnnotation.type === 'circle') {
-                drawingAnnotation.radius = Math.sqrt(Math.pow(x - drawingAnnotation.x, 2) + Math.pow(y - drawingAnnotation.y, 2));
-            }
-
-            drawAnnotations();
-        }
-
-        function handleDrawMouseUp(x, y) {
-            if (!drawingAnnotation) return;
-
-            // Clean up temp properties
-            delete drawingAnnotation._startX;
-            delete drawingAnnotation._startY;
-
-            // Remove too-small annotations
-            if (drawingAnnotation.type === 'line') {
-                const len = Math.sqrt(Math.pow(drawingAnnotation.x2 - drawingAnnotation.x, 2) + Math.pow(drawingAnnotation.y2 - drawingAnnotation.y, 2));
-                if (len < 5) {
-                    annotations = annotations.filter(a => a.id !== drawingAnnotation.id);
-                }
-            } else if (drawingAnnotation.type === 'rect') {
-                if (drawingAnnotation.width < 5 || drawingAnnotation.height < 5) {
-                    annotations = annotations.filter(a => a.id !== drawingAnnotation.id);
-                }
-            } else if (drawingAnnotation.type === 'circle') {
-                if (drawingAnnotation.radius < 5) {
-                    annotations = annotations.filter(a => a.id !== drawingAnnotation.id);
-                }
-            }
-
-            drawingAnnotation = null;
-            drawAnnotations();
-        }
-
-        // ==================== ANNOTATION CONTEXT MENU ====================
-
-        function openAnnotationContextMenu(event, annotation) {
-            const menu = document.getElementById('annotation-context-menu');
-            menu.innerHTML = '';
-
-            // Color row
-            const colorRow = document.createElement('div');
-            colorRow.className = 'ctx-row';
-            const colorLabel = document.createElement('label');
-            colorLabel.textContent = 'Color';
-            colorRow.appendChild(colorLabel);
-            const colorInput = document.createElement('input');
-            colorInput.type = 'color';
-            colorInput.value = annotation.stroke;
-            colorInput.onchange = () => {
-                annotation.stroke = colorInput.value;
-                drawAnnotations();
-            };
-            colorRow.appendChild(colorInput);
-            menu.appendChild(colorRow);
-
-            // Stroke width row
-            const swRow = document.createElement('div');
-            swRow.className = 'ctx-row';
-            const swLabel = document.createElement('label');
-            swLabel.textContent = 'Width';
-            swRow.appendChild(swLabel);
-            const swInput = document.createElement('input');
-            swInput.type = 'number';
-            swInput.min = '1';
-            swInput.max = '20';
-            swInput.value = annotation.strokeWidth;
-            swInput.onchange = () => {
-                annotation.strokeWidth = parseInt(swInput.value) || 2;
-                drawAnnotations();
-            };
-            swRow.appendChild(swInput);
-            menu.appendChild(swRow);
-
-            // Dashed toggle
-            if (annotation.type !== 'text') {
-                const dashItem = document.createElement('div');
-                dashItem.className = 'ctx-item';
-                dashItem.textContent = annotation.dashed ? 'Solid Stroke' : 'Dashed Stroke';
-                dashItem.onclick = () => {
-                    annotation.dashed = !annotation.dashed;
-                    drawAnnotations();
-                    closeAnnotationContextMenu();
-                };
-                menu.appendChild(dashItem);
-            }
-
-            // Edit text
-            if (annotation.type === 'text') {
-                const editItem = document.createElement('div');
-                editItem.className = 'ctx-item';
-                editItem.textContent = 'Edit Text';
-                editItem.onclick = () => {
-                    const newText = prompt('Edit text:', annotation.text);
-                    if (newText !== null) {
-                        annotation.text = newText;
-                        drawAnnotations();
-                    }
-                    closeAnnotationContextMenu();
-                };
-                menu.appendChild(editItem);
-
-                const sizeItem = document.createElement('div');
-                sizeItem.className = 'ctx-row';
-                const sizeLabel = document.createElement('label');
-                sizeLabel.textContent = 'Font Size';
-                sizeItem.appendChild(sizeLabel);
-                const sizeInput = document.createElement('input');
-                sizeInput.type = 'number';
-                sizeInput.min = '8';
-                sizeInput.max = '72';
-                sizeInput.value = annotation.fontSize || 14;
-                sizeInput.onchange = () => {
-                    annotation.fontSize = parseInt(sizeInput.value) || 14;
-                    drawAnnotations();
-                };
-                sizeItem.appendChild(sizeInput);
-                menu.appendChild(sizeItem);
-            }
-
-            // Divider
-            const divider = document.createElement('div');
-            divider.className = 'ctx-divider';
-            menu.appendChild(divider);
-
-            // Delete
-            const deleteItem = document.createElement('div');
-            deleteItem.className = 'ctx-item danger';
-            deleteItem.textContent = 'Delete';
-            deleteItem.onclick = () => {
-                annotations = annotations.filter(a => a.id !== annotation.id);
-                selectedAnnotation = null;
-                drawAnnotations();
-                closeAnnotationContextMenu();
-            };
-            menu.appendChild(deleteItem);
-
-            // Position
-            let x = event.pageX + 5;
-            let y = event.pageY + 5;
-            if (x + 200 > window.innerWidth) x = event.pageX - 200;
-            if (y + 200 > window.innerHeight) y = event.pageY - 200;
-            menu.style.left = x + 'px';
-            menu.style.top = y + 'px';
-            menu.style.display = 'block';
-        }
-
-        function closeAnnotationContextMenu() {
-            document.getElementById('annotation-context-menu').style.display = 'none';
-        }
-        // EDIT-ONLY-END
+        
 
         // ==================== ZOOM ====================
 
@@ -6771,13 +5364,15 @@
             }
 
             setupLegend();
+            setupSearch();
             rebuildNavLinks();
             updateMarkerColors();
+            setLinkWidthCSSProps(linkWidth);
             svg.call(zoom.transform, d3.zoomIdentity.translate(defaultPanX, defaultPanY).scale(defaultZoomLevel));
 
             // Close link editor / annotation context menu on outside click
             document.addEventListener('click', (e) => {
-                if (editingLink && !e.target.closest('#link-editor') && !e.target.closest('.link')) {
+                if (editingLink && !e.target.closest('#link-editor') && !e.target.closest('.link') && !e.target.classList.contains('waypoint-handle')) {
                     closeLinkEditor();
                 }
                 if (!e.target.closest('#annotation-context-menu') && !e.target.closest('.annotation')) {
@@ -6791,52 +5386,25 @@
             if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) return;
 
             if (e.key === 'Escape') {
-                // EDIT-ONLY-START
-                if (document.getElementById('annotation-context-menu').style.display === 'block') {
-                    closeAnnotationContextMenu();
-                } else if (drawingAnnotation) {
-                    annotations = annotations.filter(a => a.id !== drawingAnnotation.id);
-                    drawingAnnotation = null;
-                    drawAnnotations();
-                } else if (currentDrawTool !== 'none') {
-                    setDrawTool('none');
-                } else if (selectedAnnotation) {
-                    deselectAnnotation();
-                } else if (editingLink) {
-                    closeLinkEditor();
-                } else if (linkSourceNode) {
-                    cancelLinkCreation();
-                } else if (document.getElementById('node-modal').classList.contains('visible')) {
-                    closeNodeModal();
-                } else
-                // EDIT-ONLY-END
+                
                 {
                     clearSelection();
                     closeSidePanel();
                 }
             }
-            // EDIT-ONLY-START
-            if (e.key === 'Delete' || e.key === 'Backspace') {
-                if (selectedAnnotation && isEditMode) {
-                    annotations = annotations.filter(a => a.id !== selectedAnnotation);
-                    selectedAnnotation = null;
-                    drawAnnotations();
-                }
-            }
-            // EDIT-ONLY-END
+            
             if (e.key === '+' || e.key === '=') zoomIn();
             if (e.key === '-') zoomOut();
             if (e.key === '0') resetView();
-            if (e.key === 'd' || e.key === 'D') toggleDragMode();
             if (e.key === 'l' || e.key === 'L') toggleLightDarkMode();
-            // EDIT-ONLY-START
-            if (e.key === 'e' || e.key === 'E') toggleEditMode();
-            if ((e.key === 's' || e.key === 'S') && (e.metaKey || e.ctrlKey)) {
-                e.preventDefault();
-                saveToLocalStorage();
-            }
-            // EDIT-ONLY-END
+            
         });
+    </script>
+
+    <div id="version-label">v1.5.3</div>
+    <script>
+        const APP_VERSION = '1.5.3';
+        document.getElementById('version-label').textContent = 'v' + APP_VERSION;
     </script>
 
 </body></html>
